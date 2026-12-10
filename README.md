@@ -24,7 +24,8 @@ Medicine”, 4 November 2026). Differences:
 
 ## Slides and timing
 
-About 42 minutes in total. For 30 minutes, skip the slides marked ○ (about 12 minutes).
+About 42 minutes in total (estimate, not rehearsed). Skipping the slides marked ○ saves about
+9 minutes.
 
 | # | Slide | min |
 |---|---|---|
