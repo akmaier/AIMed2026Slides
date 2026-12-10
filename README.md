@@ -1,63 +1,52 @@
-# AI in Medicine — Visit of the Shanghai Shenkang Hospital Development Center, Pattern Recognition Lab
+# What's Next in Medical AI? From Deep Learning to Agentic AI — Invited seminar, Ewha Womans University 2026
 
-Slides for the talk **“AI in Medicine”** (人工智能在医学中的应用) by Andreas Maier
-(FAU Erlangen-Nürnberg) for the **visit of the Shanghai Shenkang Hospital Development
-Center** (上海申康医院发展中心) at the **Pattern Recognition Lab, Erlangen —
-Wednesday, 4 November 2026**.
+Slides for the BK21 invited seminar **“What's Next in Medical AI? From Deep Learning to
+Agentic AI”** by Andreas Maier (FAU Erlangen-Nürnberg) at the **Department of Artificial
+Intelligence, Ewha Womans University, Seoul — Friday, 11 December 2026, 12:30–13:30**
+(30–45 minutes plus discussion). Host: Jang-Hwan Choi.
 
-This is the `shenkang-prl-visit-2026` branch, forked from `shanghai-sino-euro-2026`
-(keynote at the 2026 SINO-EURO Conference on Cardio-Thoracic Diseases, Shanghai Chest
-Hospital, 30 October 2026). The slides are the same; only the occasion changed:
+This is the `ewha-seminar-2026` branch, forked from `shenkang-prl-visit-2026` (“AI in
+Medicine”, 4 November 2026). Differences:
 
-* Title page: second subtitle line naming the visit (English and Chinese); date line
-  “4 November 2026 • Pattern Recognition Lab, Erlangen” (also in the footer).
-* QR code and printed URL on the closing slide point at this branch.
-* PPTX renamed to `AI_in_Medicine_Shenkang_PRL_Visit_2026.pptx`.
+* English only: no Chinese subheadings, no WeChat QR code; builds with pdflatex.
+* Only FAU template colors in boxes, diagrams and highlights.
+* New section **“Examples from the lab”** with three expanded examples:
+  * **Agent4CT** (1 → 4 slides): the loop, the ranking reversal under noise, who did what.
+    Source: <https://github.com/akmaier/Agent4CT>, `paper/tex/main.tex`.
+  * **VesselROVER** (1 → 3 slides): the idea, the clinical result, the limits.
+    Source: <https://github.com/akmaier/VesselROVER>, `paper/main_extended.tex`.
+  * **Vessels Across Modalities** (3 new slides): known operators for vessel segmentation
+    across imaging modalities, submission to MIDL 2027. **Preliminary numbers**, state of
+    10 December 2026.
+* “Almost everything is easy now…” has its own section divider; *What does it mean for
+  science?* now opens the closing part (publishing, speed, opportunities and risks, five rules).
+* The closing slide has two QR codes: this branch and Agent M.
 
-Content of the Shanghai deck, kept unchanged: the speaker and lab introduction from the
-Landtag deck, the two cardiac slides (Motion Compensation, VesselROVER with
-Dr. Wenzheng Han, Shanghai Chest Hospital), the storyline of the Zadar talk, the living
-PRISMA review slide, and a Chinese translation of every slide title as subheading.
+## Slides and timing
 
-Other versions of the deck: `shanghai-sino-euro-2026` (SINO-EURO keynote,
-Shanghai Chest Hospital, 30 October 2026), `wch-radiology-summit-2026` (same storyline without the two
-cardiac slides, West China Hospital, 31 October 2026), `puls-retreat-2026`, `visual-heritage-2026`,
-`dldxhealth-2026`, `main` (AIMed 2026, Kraków), `india-talk`, `de-msd-senso`,
-`wch-80-years-orthopedics`, `west-china-collaboration-2026`,
-`baiosphere-medical-2026-opening` / `…-closing`.
+About 42 minutes in total. For 30 minutes, skip the slides marked ○ (about 12 minutes).
 
-## Slides
-
-| # | Slide | Chinese subheading |
+| # | Slide | min |
 |---|---|---|
-| 1 | AI in Medicine | 人工智能在医学中的应用 |
-| 2 | About the Speaker | 主讲人简介 |
-| 3 | Pattern Recognition Lab (team photo) | 模式识别实验室 |
-| 4 | Know the Past to Understand the Future | 温故而知新 |
-| 5 | Our Team Today | 我们的团队 |
-| 6 | Research Areas | 研究方向 |
-| 7 | Work at the Lab | 实验室的工作 |
-| 8 | Motion Compensation (GIFs in the PPTX) | 运动补偿 |
-| 9 | VesselROVER — coronary centerlines in angiography (SPIE MI 2027, with Dr. Han) | 冠状动脉中心线提取 |
-| 10 | Outline | 提纲 |
-| 11 | Section: What is deep learning? | 什么是深度学习？ |
-| 12–15 | Deep learning | 深度学习 |
-| 16–20 | Generative AI | 生成式人工智能 |
-| 21–23 | Deep learning in medicine | 医学中的深度学习 |
-| 24 | Section: What is agentic AI? | 什么是智能体AI？ |
-| 25–32 | What is agentic AI? (GIFs on 30–32 in the PPTX) | 什么是智能体AI？ |
-| 33 | Section: How about real agentic AI? | 真正的智能体AI又如何？ |
-| 34–42 | What is agentic AI? (Agent4MR, vibe coding, textbook, Agent M) | 什么是智能体AI？ |
-| 43 | Section: What does it mean for science? | 这对科学意味着什么？ |
-| 44–47 | Almost everything is easy now… | 如今几乎一切都变得容易…… |
-| 48 | Publishing, Disrupted | 出版业的变革 |
-| 49 | Agent4CT (diagram: 15 methods in one weekend) | 智能体复现CT方法 |
-| 50 | Living PRISMA Reviews (first use case: robotic active matter) | 活体PRISMA系统综述 |
-| 51 | Speed of Agentic AI | 智能体AI的速度 |
-| 52 | Science at Agent Speed | 智能体速度下的科学 |
-| 53 | What This Means for Your Research | 这对你的研究意味着什么 |
-| 54 | References | 参考文献 |
-| 55 | Thank you! Questions? (GitHub + WeChat QR) | 谢谢！欢迎提问 |
+| 1–3 | Title, About the Speaker, Pattern Recognition Lab | 2 |
+| 4–7 ○ | History, team, research areas, work at the lab | 2.5 |
+| 8–9 | Motion Compensation (GIFs in the PPTX), Outline | 1.5 |
+| 10–22 | What is deep learning? (known operators on 20–21 prepare 50 and 55–57) | 6 |
+| 23–41 | What is agentic AI? (GIFs on 29–31; Agent4MR, vibe coding, Agent M) | 9.5 |
+| 42–46 ○ | Almost everything is easy now… (ConferenceStats) | 2.5 |
+| 47–51 | Examples from the lab: Agent4CT | 5 |
+| 52–54 | VesselROVER (○ 52 and 54) | 3.5 |
+| 55–57 | Vessels Across Modalities (○ 57) | 3.5 |
+| 58 | Living PRISMA Reviews | 1.5 |
+| 59–63 | What does it mean for science? (○ 60) | 4 |
+| 64–65 | References, Thank you | 0.5 |
+
+## Image credits
+
+Vessel images on slides 55 and 56: CHASE_DB1 (Fraz et al. 2012), RECOVERY-FA19 (Ding et al.
+2020), OCTA-500 (Li et al. 2024), CCM-Seg (Qiao et al. 2026), all CC BY 4.0, and ARCADE
+(Popov et al. 2024), CC0. Cropped and contrast-stretched for display. No images from datasets
+with restricted terms are used. CT panels on slide 50: Agent4CT paper, Fig. 4 (central crop).
 
 ## Build
 
@@ -66,12 +55,20 @@ animated GIFs.
 
 ```
 cd output_tex
-xelatex main.tex && xelatex main.tex      # XeLaTeX (xeCJK), twice: remember-picture overlays
+pdflatex main.tex && pdflatex main.tex    # twice: remember-picture overlays
 cd ..
 python3 build_pptx/build_pptx.py          # PDF pages at 200 dpi + GIF overlays
-cp build_pptx/AI_in_Medicine_Shenkang_PRL_Visit_2026.pptx .
+cp build_pptx/Whats_Next_in_Medical_AI_Ewha_2026.pptx .
 ```
 
 `build_pptx.py` finds the GIF slides by their subheading, so slides can be added or removed
-without touching it. The QR code is generated by `generate_qr.py`
-(`output_tex/figures/talk/qr_github.png`).
+without touching it. The QR codes are generated by `generate_qr.py`.
+
+## Other versions of the deck
+
+`mamma-ostsachsen-2026` (German), `bvb-verbundkonferenz-2026` (German), `shenkang-prl-visit-2026`,
+`shanghai-sino-euro-2026`, `wch-radiology-summit-2026`, `gdlh-gesundheitsdaten-2026` (German),
+`robotics-ai-hackathon-2026`, `puls-retreat-2026`, `visual-heritage-2026`, `dldxhealth-2026`,
+`main` (AIMed 2026, Kraków), `india-talk`, `de-msd-senso` (German), `bacai-vibe-coding`,
+`wch-80-years-orthopedics`, `west-china-collaboration-2026`,
+`baiosphere-medical-2026-opening` / `…-closing`.
