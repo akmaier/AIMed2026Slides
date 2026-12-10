@@ -1027,14 +1027,14 @@ Examples from the lab
   \node[below=1mm of m3, font=\sffamily\large, text=FAUBlue] {\textbf{Known operator}: 0.69};
 \end{tikzpicture}\\[0.8em]
 \begin{tikzpicture}[font=\sffamily, x=13cm, y=1cm]
-  \foreach \y/\n/\v/\c in {0/{Frangi-Net, original}/0.31/BaseColorB, -1.0/{U-Net}/0.48/BaseColor,
-                           -2.0/{\textbf{Frangi-Net, revised}}/0.67/FAUBlue, -3.0/{nnU-Net}/0.72/BaseDarkColor} {
+  \foreach \y/\n/\v/\c in {0/{Frangi-Net, original}/0.31/BaseColorB, -1.2/{U-Net}/0.48/BaseColor,
+                           -2.4/{\textbf{Frangi-Net, revised}}/0.67/FAUBlue} {
     \fill[\c] (0,\y) rectangle (\v,\y-0.72);
     \node[anchor=east, font=\sffamily\large] at (-0.015,\y-0.36) {\n};
     \node[anchor=west, font=\sffamily\large\bfseries] at (\v+0.008,\y-0.36) {\v};
   }
-  \draw[thick, draw=BaseDarkColor] (0,0.15) -- (0,-3.87);
-  \node[anchor=west, font=\sffamily\normalsize, text=BaseDarkColor, align=left] at (0.86,-1.86)
+  \draw[thick, draw=BaseDarkColor] (0,0.15) -- (0,-3.27);
+  \node[anchor=west, font=\sffamily\normalsize, text=BaseDarkColor, align=left] at (0.86,-1.56)
     {mean Dice, 28 images, five\\rounds; largest gain among\\the public test datasets};
 \end{tikzpicture}
 \end{center}
@@ -1044,7 +1044,7 @@ Examples from the lab
 % --------------------------------------------------------------------------
 % Summary over all targets: datasets significantly above / not different /
 % below U-Net, out of 17 (paired Wilcoxon, uncorrected, exploratory).
-% paper/midl/tables/counts.tex.  nnU-Net from CHASE_DB1 still running.
+% paper/midl/tables/counts.tex.
 % PRELIMINARY (2026-12-10).
 % --------------------------------------------------------------------------
 \begin{frame}[t]{Vessels Across Modalities}{Does it always help? The training data decides}
@@ -1055,8 +1055,7 @@ Examples from the lab
       \node[anchor=west, font=\sffamily\large\bfseries, text=FAUBlue] at (0,0.75) {Trained on fundus};
       \node[anchor=west, font=\sffamily\large\bfseries, text=FAUBlue] at (0,-4.65) {Trained on fluorescein angiography};
       \foreach \y/\n/\a/\b/\c in {0/{Original}/0/2/15, -1.25/{Revised}/2/2/13, -2.5/{Identity-free}/11/2/4,
-                                  -5.4/{Original}/1/0/16, -6.65/{Revised}/7/3/7, -7.9/{Identity-free}/7/5/5,
-                                  -9.15/{nnU-Net}/13/3/1} {
+                                  -5.4/{Original}/1/0/16, -6.65/{Revised}/7/3/7, -7.9/{Identity-free}/7/5/5} {
         \pgfmathtruncatemacro{\ab}{\a+\b}
         \fill[FAUBlue]    (0,\y)    rectangle (\a,\y-0.92);
         \fill[BaseColorC] (\a,\y)   rectangle (\ab,\y-0.92);
@@ -1078,9 +1077,9 @@ Examples from the lab
     \vspace{0.6em}
     \begin{itemize}\itemsep=0.5em\large
       \item Same known operator in all three variants.
-      \item \textbf{Identity-free}: larger net, no skip connection, nnU-Net training.
-      \item From fundus, it wins on \textbf{11 of 17}.
-      \item nnU-Net stays a strong baseline.
+      \item \textbf{Identity-free}: larger net, no skip connection, different training.
+      \item From fundus: better on \textbf{11 of 17}.
+      \item From angiography: 7 of 17.
     \end{itemize}
   \end{column}
 \end{columns}
