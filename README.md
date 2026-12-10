@@ -10,7 +10,10 @@ Medicine”, 4 November 2026). Differences:
 
 * English only: no Chinese subheadings, no WeChat QR code; builds with pdflatex.
 * Only FAU template colors in boxes, diagrams and highlights.
-* New section **“Examples from the lab”** with three expanded examples:
+* New section **“Examples from the lab”** with four examples:
+  * **Deep Risk Estimator** (3 new slides, before Agent4CT): the bound, CT reconstructions, and
+    how much training data known operators save. Source: [arXiv:2605.08517](https://arxiv.org/abs/2605.08517)
+    and <https://github.com/akmaier/KnownOperatorCT>, `sample_efficiency_256`.
   * **Agent4CT** (1 → 4 slides): the loop, the ranking reversal under noise, who did what.
     Source: <https://github.com/akmaier/Agent4CT>, `paper/tex/main.tex`.
   * **VesselROVER** (1 → 3 slides): the idea, the clinical result, the limits.
@@ -24,7 +27,7 @@ Medicine”, 4 November 2026). Differences:
 
 ## Slides and timing
 
-About 42 minutes in total (estimate, not rehearsed). Skipping the slides marked ○ saves about
+About 45 minutes in total (estimate, not rehearsed). Skipping the slides marked ○ saves about
 9 minutes.
 
 | # | Slide | min |
@@ -32,22 +35,23 @@ About 42 minutes in total (estimate, not rehearsed). Skipping the slides marked 
 | 1–3 | Title, About the Speaker, Pattern Recognition Lab | 2 |
 | 4–7 ○ | History, team, research areas, work at the lab | 2.5 |
 | 8–9 | Motion Compensation (GIFs in the PPTX), Outline | 1.5 |
-| 10–22 | What is deep learning? (known operators on 20–21 prepare 50 and 55–57) | 6 |
+| 10–22 | What is deep learning? (known operators on 20–21 prepare 48–50, 53 and 58–60) | 6 |
 | 23–41 | What is agentic AI? (GIFs on 29–31; Agent4MR, vibe coding, Agent M) | 9.5 |
 | 42–46 ○ | Almost everything is easy now… (ConferenceStats) | 2.5 |
-| 47–51 | Examples from the lab: Agent4CT | 5 |
-| 52–54 | VesselROVER (○ 52 and 54) | 3.5 |
-| 55–57 | Vessels Across Modalities (○ 57) | 3.5 |
-| 58 | Living PRISMA Reviews | 1.5 |
-| 59–63 | What does it mean for science? (○ 60) | 4 |
-| 64–65 | References, Thank you | 0.5 |
+| 47–50 | Examples from the lab: Deep Risk Estimator | 3 |
+| 51–54 | Agent4CT | 5 |
+| 55–57 | VesselROVER (○ 55 and 57) | 3.5 |
+| 58–60 | Vessels Across Modalities (○ 60) | 3.5 |
+| 61 | Living PRISMA Reviews | 1.5 |
+| 62–66 | What does it mean for science? (○ 63) | 4 |
+| 67–68 | References, Thank you | 0.5 |
 
 ## Image credits
 
-Vessel images on slides 55 and 56: CHASE_DB1 (Fraz et al. 2012), RECOVERY-FA19 (Ding et al.
+Vessel images on slides 58 and 59: CHASE_DB1 (Fraz et al. 2012), RECOVERY-FA19 (Ding et al.
 2020), OCTA-500 (Li et al. 2024), CCM-Seg (Qiao et al. 2026), all CC BY 4.0, and ARCADE
 (Popov et al. 2024), CC0. Cropped and contrast-stretched for display. No images from datasets
-with restricted terms are used. CT panels on slide 50: Agent4CT paper, Fig. 4 (central crop).
+with restricted terms are used. CT panels on slide 53: Agent4CT paper, Fig. 4 (central crop). Reconstructions on slide 49: KnownOperatorCT repository.
 
 ## Build
 

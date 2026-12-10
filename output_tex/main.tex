@@ -7,6 +7,8 @@
 % without the Chinese subheadings and the WeChat QR code).
 %
 % New or expanded for this talk (section "Examples from the lab"):
+%   Deep Risk Estimator -- theory, CT panels, sample efficiency.  Numbers:
+%                      arXiv:2605.08517 and github.com/akmaier/KnownOperatorCT.
 %   Agent4CT        -- loop, noise reversal, division of labour.  Numbers and
 %                      panels: github.com/akmaier/Agent4CT, paper/tex/main.tex.
 %   VesselROVER     -- idea and limits.  Numbers: github.com/akmaier/VesselROVER,
@@ -684,6 +686,129 @@ Examples from the lab
 \end{frame}
 
 % --------------------------------------------------------------------------
+% Deep Risk Estimator -- A. Maier, M. Hasan, P. Conrad, P. A. Perez-Toro,
+% arXiv:2605.08517 (May 2026).  Bound: Theorem 1, Eq. (deep-risk-barron).
+% --------------------------------------------------------------------------
+\begin{frame}[t]{Deep Risk Estimator}{How much training data does a network need?}
+\vspace{0.3em}
+\begin{center}
+\scalebox{2.35}{\fontsize{10}{12}\selectfont$\displaystyle
+  \underbrace{\mathbb{E}\,\bigl\lVert f-\hat f\,\bigr\rVert_2^2}_{\text{expected error}}
+  \;\leq\;
+  \sum_{\substack{\text{learned}\\\text{layers}\;l}} A_l\,\Bigl(\,
+  \underbrace{\frac{C_l^2}{n_l}}_{\text{model too small}}
+  +\;
+  \underbrace{\kappa_l\,\frac{p_l\,\log N}{N}}_{\text{too little data}}
+  \,\Bigr)$}
+\vspace{1.8em}
+
+\begin{tikzpicture}[font=\sffamily\large,
+    bx/.style={rounded corners=5pt, line width=1pt, minimum height=1.9cm, minimum width=4.6cm, align=center},
+    tr/.style={bx, draw=BaseDarkColor, fill=BaseColorD},
+    kn/.style={bx, draw=FAUBlue, fill=FAUBlue!12},
+    arr/.style={-{Latex[length=3.5mm]}, line width=1.6pt, draw=FAUBlue}]
+  \node (x) {$x$};
+  \node[tr, right=8mm of x] (a) {Trainable};
+  \node[kn, right=8mm of a] (b) {\textbf{Known operator}};
+  \node[tr, right=8mm of b] (c) {Trainable};
+  \node[kn, right=8mm of c] (d) {\textbf{Known operator}};
+  \node[right=8mm of d] (y) {$\hat f(x)$};
+  \foreach \u/\w in {x/a,a/b,b/c,c/d,d/y} \draw[arr] (\u) -- (\w);
+  \node[below=2mm of a, text=BaseDarkColor] {adds risk};
+  \node[below=2mm of b, text=FAUBlue] {\textbf{adds zero}};
+  \node[below=2mm of c, text=BaseDarkColor] {adds risk};
+  \node[below=2mm of d, text=FAUBlue] {\textbf{adds zero}};
+\end{tikzpicture}
+\end{center}
+\vspace{0.5em}
+\begin{itemize}\itemsep=0.4em\large
+  \item $N$ training samples, $p_l$ trainable weights: every weight we do not learn saves data.
+  \item 2019: known operators reduce the \emph{maximum} error. Now: they reduce the \textbf{expected} error.
+\end{itemize}
+\vfill
+\begin{center}
+  {\small\color{BaseDarkColor} Maier, Hasan, Conrad, P\'erez-Toro, \emph{A Deep Risk Estimator for Known Operator Learning}, arXiv:2605.08517}
+\end{center}
+\end{frame}
+
+% --------------------------------------------------------------------------
+% Deep Risk Estimator -- CT at 256 x 256, 90 views.  Weights: V*B = 23,040 vs.
+% H^2*V*B = 1,509,949,440 (ratio H^2 = 65,536).  Panels: first test phantom,
+% seed 1, github.com/akmaier/KnownOperatorCT, sample_efficiency_256.
+% --------------------------------------------------------------------------
+\begin{frame}[t]{Deep Risk Estimator}{Same CT task, 65,000 times fewer weights}
+\vspace{0.1em}
+\begin{center}
+\begin{tikzpicture}[font=\sffamily, im/.style={inner sep=0pt, draw=BaseColor, line width=0.8pt}]
+  \foreach \i/\n/\t in {0/4/{4}, 1/16/{16}, 2/256/{256}, 3/2048/{2,048}} {
+    \node[im] (k\i) at (4.65*\i,0)     {\includegraphics[width=4.4cm]{talk/risk_ko_\n.png}};
+    \node[im] (f\i) at (4.65*\i,-4.65) {\includegraphics[width=4.4cm]{talk/risk_fc_\n.png}};
+    \node[above=1mm of k\i, font=\sffamily\large\bfseries, text height=1.6ex, text depth=0.4ex] {\t};
+  }
+  \node[font=\sffamily\large] at (6.975,3.6) {training images};
+  \node[anchor=east, align=right, font=\sffamily\large, text=FAUBlue] at (-2.5,0)
+    {\textbf{Known operator}\\23,040 weights};
+  \node[anchor=east, align=right, font=\sffamily\large, text=BaseDarkColor] at (-2.5,-4.65)
+    {\textbf{Fully connected}\\1.5 billion weights};
+  \node[im] (t) at (19.2,-2.325) {\includegraphics[width=4.4cm]{talk/risk_truth.png}};
+  \node[above=1mm of t, font=\sffamily\large\bfseries] {truth};
+\end{tikzpicture}
+\end{center}
+\vfill
+\begin{center}
+  {\small\color{BaseDarkColor} 256\,$\times$\,256 phantoms, 90 views \,\textbullet\, {\ttfamily github.com/akmaier/KnownOperatorCT}}
+\end{center}
+\end{frame}
+
+% --------------------------------------------------------------------------
+% Deep Risk Estimator -- test rRMSE vs. number of training images at 256^2,
+% mean over 50 test images and 3 seeds (fc_ko_sweep_log.json).  "Order of
+% magnitude fewer samples", calibrated bound and the 128^2 limit: paper,
+% Sections 5-7 (128^2, N = 2048: dense 0.048, known operator 0.055).
+% --------------------------------------------------------------------------
+\begin{frame}[t]{Deep Risk Estimator}{16 training images beat 2,048}
+\vspace{0.4em}
+\begin{columns}[T]
+  \begin{column}{0.57\textwidth}
+    \centering
+    \begin{tikzpicture}[font=\sffamily, x=1.42cm, y=10.2cm,
+        ax/.style={font=\sffamily\normalsize, text height=1.6ex, text depth=0.4ex}]
+      % x = log2(N), y = log10(error) + 1.6
+      \foreach \v/\l in {0.077/0.03, 0.378/0.06, 0.6/0.10, 0.901/0.20}
+        {\draw[BaseColorC, line width=0.8pt] (1.5,\v) -- (11.4,\v); \node[ax, anchor=east] at (1.4,\v) {\l};}
+      \foreach \x/\l in {2/4,4/16,6/64,8/256,10/{1,024}}
+        {\draw[BaseDarkColor] (\x,0) -- (\x,-0.015); \node[ax, anchor=north] at (\x,-0.02) {\l};}
+      \node[ax, anchor=north] at (11.35,-0.02) {2,048};
+      \draw[BaseDarkColor, line width=1pt] (1.5,0) -- (11.4,0) (1.5,0) -- (1.5,0.96);
+      \draw[FAUBlue, dashed, line width=1pt] (4,0.148) -- (11.4,0.148);
+      \draw[BaseDarkColor, line width=2.6pt] (2,0.875) -- (4,0.745) -- (6,0.578) -- (8,0.422) -- (10,0.274) -- (11,0.205);
+      \draw[FAUBlue, line width=2.6pt] (2,0.380) -- (4,0.148) -- (6,0.091) -- (8,0.089) -- (10,0.091) -- (11,0.090);
+      \foreach \p in {(2,0.875),(4,0.745),(6,0.578),(8,0.422),(10,0.274),(11,0.205)} \fill[BaseDarkColor] \p circle (4pt);
+      \foreach \p in {(2,0.380),(4,0.148),(6,0.091),(8,0.089),(10,0.091),(11,0.090)} \fill[FAUBlue] \p circle (4pt);
+      \node[anchor=west, font=\sffamily\large\bfseries, text=BaseDarkColor] at (6.2,0.64) {Fully connected};
+      \node[anchor=west, font=\sffamily\large\bfseries, text=FAUBlue] at (2.2,0.43) {Known operator};
+      \node[ax] at (6.45,-0.135) {training images};
+      \node[ax, rotate=90] at (0.15,0.48) {test error (relative RMSE)};
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.41\textwidth}
+    \vspace{0.8em}
+    \begin{itemize}\itemsep=0.8em\large
+      \item Full quality with roughly \textbf{ten times less} training data.
+      \item The calibrated bound follows the measured error.
+      \item A small pilot study can predict \textbf{how much data you need}.
+      \item \textbf{Limit:} at 128\,$\times$\,128 pixels, the fully connected
+            network catches up at 2,048 images.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\vfill
+\begin{center}
+  {\small\color{BaseDarkColor} 256\,$\times$\,256 phantoms, mean of 50 test images and three seeds \,\textbullet\, arXiv:2605.08517}
+\end{center}
+\end{frame}
+
+% --------------------------------------------------------------------------
 % Slide 15a-c - Agent4CT (India branch insertion: project intro, leaderboard,
 % structured software process).  Source: github.com/akmaier/Agent4CT.
 % --------------------------------------------------------------------------
@@ -1316,18 +1441,17 @@ What does it mean for science?
   \item \textbf{A.~Maier} et~al.,
         \emph{Learning with Known Operators Reduces Maximum Error Bounds},
         \emph{Nat.\ Mach.\ Intell.}, 1:373--380, 2019.
-  \item M.~Zaiss, J.~R.~Rajput, H.~N.~Dang, V.~Golkov, D.~Cremers,
-        F.~Knoll and \textbf{A.~Maier},
+  \item M.~Zaiss, \dots, \textbf{A.~Maier},
         \emph{Exploring GPT-4 as MR sequence and reconstruction programming
-        assistant: GPT4MR},
-        BVM Workshop, pp.~94--99, Springer, 2024.
-  \item M.~Zaiss, A.~Aly, J.~Endres, T.~Dornstetter, S.~Weinm\"uller and
-        \textbf{A.~Maier},
+        assistant: GPT4MR}, 2024.
+  \item M.~Zaiss, \dots, \textbf{A.~Maier},
         \emph{Agentic MR sequence development: leveraging LLMs with MR skills
         for automatic physics-informed sequence development},
         arXiv:2604.13282, 2026 (Agent4MR).
   \item Deutscher Zukunftspreis (low-field MRI):
         \url{https://www.deutscher-zukunftspreis.de}
+  \item \textbf{A.~Maier}, M.~Hasan, P.~Conrad and P.~A.~P\'erez-Toro,
+        \emph{A Deep Risk Estimator for Known Operator Learning}, arXiv:2605.08517, 2026.
   \item \textbf{A.~Maier}, L.~Kachelrie\ss, S.~Bayer, Y.~Huang, Y.~Xia, A.~Simpson and M.~Zaiss,
         \emph{Agentic Autoresearch for CT Reconstruction}, manuscript, 2026:
         \url{https://github.com/akmaier/Agent4CT}
@@ -1340,8 +1464,7 @@ What does it mean for science?
         \emph{Just Ask for a Table: A Thirty-Token User Prompt
         Defeats Sponsored Recommendations in Twelve LLMs},
         arXiv:2605.12772, 2026.
-  \item Software: Agent M, ConferenceStats, IfCampoKnew (study-program chatbot), UnderstandingVCS
-        (Atari emulator), all at \url{https://github.com/akmaier}
+  \item Software: Agent M, ConferenceStats, IfCampoKnew, UnderstandingVCS: \url{https://github.com/akmaier}
   \item \textbf{A.~K.~Maier}, S.~Bayer and W.~Han,
         \emph{Combining rater fusion and time fusion for coronary centerline
         extraction from single-plane angiography}, SPIE Medical Imaging 2027 (accepted);
