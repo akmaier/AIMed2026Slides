@@ -679,6 +679,58 @@ Almost everything is easy now\dots
 \end{frame}
 
 % --------------------------------------------------------------------------
+% UnderstandingVCS (1/2) -- the Atari paper, arXiv:2606.22447 (slide from
+% puls-retreat-2026, facts updated 2026-12-11): 64/64 games bit-exact, RAM over
+% 30 and pixels over 60 frames (jutari_paper/tpami/main.tex); 984 commits.
+% --------------------------------------------------------------------------
+\begin{frame}[t]{UnderstandingVCS}{A differentiable Atari 2600 -- built by agents, proven bit-exact}
+\vspace{0.5em}
+\begin{columns}[T]
+  \begin{column}{0.60\textwidth}
+    \begin{itemize}\itemsep=0.6em\large
+      \item \textbf{Two differentiable ports} of the Atari 2600
+            VCS -- in JAX and in Julia.
+      \item Checked against \textbf{xitari}, an independent C++
+            emulator that is not part of the project.
+      \item \textbf{Ground truth for XAI}: score interpretability
+            methods against a machine we know \emph{exactly}.
+    \end{itemize}
+    \vspace{1.0em}
+    {\large\itshape\color{FAUBlue}
+     ``Hallucinated code does not accidentally match\\
+     an external reference to the bit.''}
+  \end{column}
+  \begin{column}{0.38\textwidth}
+    \centering
+    {\fontsize{34}{34}\selectfont\bfseries\color{FAUBlue} 64\,/\,64}\\[0.15em]
+    {\small games bit-exact: RAM over 30,\\ screen over 60 frames}\\[0.9em]
+    {\fontsize{34}{34}\selectfont\bfseries\color{FAUBlue} 16\,k}\\[0.15em]
+    {\small lines of code in one week}\\[0.9em]
+    {\fontsize{34}{34}\selectfont\bfseries\color{FAUBlue} 984}\\[0.15em]
+    {\small commits with the open\\ prompt\,$\rightarrow$\,code log}
+  \end{column}
+\end{columns}
+\vfill
+\begin{center}\small\color{BaseDarkColor}
+  Maier, Bayer, Krauss, \emph{A Differentiable Atari VCS: A Complex, Fully Known Ground Truth
+  for Explainable AI}, arXiv:2606.22447\\
+  {\ttfamily akmaier.github.io/UnderstandingVCS}
+\end{center}
+\end{frame}
+
+% --------------------------------------------------------------------------
+% UnderstandingVCS (2/2) -- the result.  Static frame in the PDF; the PPTX
+% overlays the animated GIF (figures/vcs_si_compare.gif).  Keep the body to the
+% image only: build_pptx.py places the GIF from the image's bounding box.
+% --------------------------------------------------------------------------
+\begin{frame}[t]{UnderstandingVCS}{Space Invaders -- C++ reference vs.\ our Julia port: zero difference}
+\vspace{0.6em}
+\begin{center}
+  \includegraphics[width=\textwidth,height=.74\textheight,keepaspectratio]{vcs_si_compare.png}
+\end{center}
+\end{frame}
+
+% --------------------------------------------------------------------------
 % Section divider
 % --------------------------------------------------------------------------
 \begin{frame}[t,title]{-}
@@ -1448,8 +1500,11 @@ What does it mean for science?
         \emph{Agentic MR sequence development: leveraging LLMs with MR skills
         for automatic physics-informed sequence development},
         arXiv:2604.13282, 2026 (Agent4MR).
-  \item Deutscher Zukunftspreis (low-field MRI):
+  \item Software: \url{https://github.com/akmaier} \,\textbullet\, Deutscher Zukunftspreis:
         \url{https://www.deutscher-zukunftspreis.de}
+  \item \textbf{A.~Maier}, S.~Bayer and P.~Krauss,
+        \emph{A Differentiable Atari VCS: A Complex, Fully Known Ground Truth for
+        Explainable AI}, arXiv:2606.22447, 2026.
   \item \textbf{A.~Maier}, M.~Hasan, P.~Conrad and P.~A.~P\'erez-Toro,
         \emph{A Deep Risk Estimator for Known Operator Learning}, arXiv:2605.08517, 2026.
   \item \textbf{A.~Maier}, L.~Kachelrie\ss, S.~Bayer, Y.~Huang, Y.~Xia, A.~Simpson and M.~Zaiss,
@@ -1464,7 +1519,6 @@ What does it mean for science?
         \emph{Just Ask for a Table: A Thirty-Token User Prompt
         Defeats Sponsored Recommendations in Twelve LLMs},
         arXiv:2605.12772, 2026.
-  \item Software: Agent M, ConferenceStats, IfCampoKnew, UnderstandingVCS: \url{https://github.com/akmaier}
   \item \textbf{A.~K.~Maier}, S.~Bayer and W.~Han,
         \emph{Combining rater fusion and time fusion for coronary centerline
         extraction from single-plane angiography}, SPIE Medical Imaging 2027 (accepted);
@@ -1472,8 +1526,7 @@ What does it mean for science?
   \item W.~Fu, L.~Husvogt, S.~Ploner, J.~G.~Fujimoto and \textbf{A.~Maier},
         \emph{Modularization of Deep Networks Allows Cross-Modality Reuse: Lesson Learnt},
         BVM Workshop, pp.~274--279, Springer, 2020.
-  \item Vessel images: CHASE\_DB1 (Fraz 2012), RECOVERY-FA19 (Ding 2020), OCTA-500 (Li 2024),
-        CCM-Seg (Qiao 2026), all CC BY 4.0; ARCADE (Popov 2024), CC0.
+  \item Vessel images: CHASE\_DB1, RECOVERY-FA19, OCTA-500, CCM-Seg (CC BY 4.0), ARCADE (CC0); see README.
   \item \textbf{A.~Maier}, S.~Bayer et~al.,
         \emph{A Living Systematic Review of Robotic Active Matter}:
         \url{https://akmaier.github.io/ActiveMatterLivingReview}

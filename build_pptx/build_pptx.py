@@ -46,6 +46,7 @@ TARGETS = {
     "Human baseline": ("img_08_02.gif", "img_08_02.png"),
     "GPT-4o attempt": ("img_08_03.gif", "img_08_03.png"),
     "GROK-3-think attempt": ("img_08_04.gif", "img_08_04.png"),
+    "Space Invaders": ("vcs_si_compare.gif", "vcs_si_compare.png"),
 }
 
 # Motion Compensation slide: the GIFs sit at fixed page coordinates, the same

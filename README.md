@@ -21,13 +21,15 @@ Medicine”, 4 November 2026). Differences:
   * **Vessels Across Modalities** (3 new slides): known operators for vessel segmentation
     across imaging modalities, submission to MIDL 2027. **Preliminary numbers**, state of
     10 December 2026.
+* The two UnderstandingVCS slides (Atari paper, [arXiv:2606.22447](https://arxiv.org/abs/2606.22447))
+  are back from `puls-retreat-2026`, right after the conference data; facts updated.
 * “Almost everything is easy now…” has its own section divider; *What does it mean for
   science?* now opens the closing part (publishing, speed, opportunities and risks, five rules).
 * The closing slide has two QR codes: this branch and Agent M.
 
 ## Slides and timing
 
-About 45 minutes in total (estimate, not rehearsed). Skipping the slides marked ○ saves about
+About 47 minutes in total (estimate, not rehearsed). Skipping the slides marked ○ saves about
 9 minutes.
 
 | # | Slide | min |
@@ -35,23 +37,24 @@ About 45 minutes in total (estimate, not rehearsed). Skipping the slides marked 
 | 1–3 | Title, About the Speaker, Pattern Recognition Lab | 2 |
 | 4–7 ○ | History, team, research areas, work at the lab | 2.5 |
 | 8–9 | Motion Compensation (GIFs in the PPTX), Outline | 1.5 |
-| 10–22 | What is deep learning? (known operators on 20–21 prepare 48–50, 53 and 58–60) | 6 |
+| 10–22 | What is deep learning? (known operators on 20–21 prepare 50–52, 55 and 60–62) | 6 |
 | 23–41 | What is agentic AI? (GIFs on 29–31; Agent4MR, vibe coding, Agent M) | 9.5 |
 | 42–46 ○ | Almost everything is easy now… (ConferenceStats) | 2.5 |
-| 47–50 | Examples from the lab: Deep Risk Estimator | 3 |
-| 51–54 | Agent4CT | 5 |
-| 55–57 | VesselROVER (○ 55 and 57) | 3.5 |
-| 58–60 | Vessels Across Modalities (○ 60) | 3.5 |
-| 61 | Living PRISMA Reviews | 1.5 |
-| 62–66 | What does it mean for science? (○ 63) | 4 |
-| 67–68 | References, Thank you | 0.5 |
+| 47–48 | UnderstandingVCS, the Atari paper (GIF on 48) | 2 |
+| 49–52 | Examples from the lab: Deep Risk Estimator | 3 |
+| 53–56 | Agent4CT | 5 |
+| 57–59 | VesselROVER (○ 57 and 59) | 3.5 |
+| 60–62 | Vessels Across Modalities (○ 62) | 3.5 |
+| 63 | Living PRISMA Reviews | 1.5 |
+| 64–68 | What does it mean for science? (○ 65) | 4 |
+| 69–70 | References, Thank you | 0.5 |
 
 ## Image credits
 
-Vessel images on slides 58 and 59: CHASE_DB1 (Fraz et al. 2012), RECOVERY-FA19 (Ding et al.
+Vessel images on slides 60 and 61: CHASE_DB1 (Fraz et al. 2012), RECOVERY-FA19 (Ding et al.
 2020), OCTA-500 (Li et al. 2024), CCM-Seg (Qiao et al. 2026), all CC BY 4.0, and ARCADE
 (Popov et al. 2024), CC0. Cropped and contrast-stretched for display. No images from datasets
-with restricted terms are used. CT panels on slide 53: Agent4CT paper, Fig. 4 (central crop). Reconstructions on slide 49: KnownOperatorCT repository.
+with restricted terms are used. CT panels on slide 55: Agent4CT paper, Fig. 4 (central crop). Reconstructions on slide 51: KnownOperatorCT repository.
 
 ## Build
 
