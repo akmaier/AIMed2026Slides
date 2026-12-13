@@ -1,26 +1,12 @@
 % ..............................................................................
-% "What's Next in Medical AI? From Deep Learning to Agentic AI" -- Andreas
-% Maier, invited seminar on biomedical AI at Ewha Womans University, Department
-% of Artificial Intelligence, Seoul, Friday 11 December 2026, 12:30-13:30
-% (30-45 min talk + discussion).  Host: Jang-Hwan Choi; BK21.
-% Branch `ewha-seminar-2026`, forked from `shenkang-prl-visit-2026` (English,
-% without the Chinese subheadings and the WeChat QR code).
-%
-% New or expanded for this talk (section "Examples from the lab"):
-%   Deep Risk Estimator -- theory, CT panels, sample efficiency.  Numbers:
-%                      arXiv:2605.08517 and github.com/akmaier/KnownOperatorCT.
-%   Agent4CT        -- loop, noise reversal, division of labour.  Numbers and
-%                      panels: github.com/akmaier/Agent4CT, paper/tex/main.tex.
-%   VesselROVER     -- idea and limits.  Numbers: github.com/akmaier/VesselROVER,
-%                      paper/main_extended.tex.
-%   Vessels Across Modalities -- known operators for vessel segmentation,
-%                      submission to MIDL 2027.  PRELIMINARY numbers, state of
-%                      2026-12-10 (vessel_improve 5c1888a: paper/midl/tables/
-%                      transfer_recovery.tex, counts.tex).  Images only from
-%                      openly licensed datasets (CC BY 4.0 / CC0).
-%
-% Colours only from the FAU template (institute=Tech, fau-colors.sty).
-% BUILD: pdflatex main.tex (twice; remember-picture overlays)
+% "From Aggregate Metrics to Patient-Level Risk: Measuring Trust in Medical
+% Foundation Models" -- Andreas Maier, invited talk 1 at TrustFMI (Trustworthy
+% Foundation Models in Medical Imaging), workshop W01 at ACCV 2026, Osaka
+% International Convention Center, Room 1004, Monday 14 December 2026,
+% 13:10-13:45.  Branch `trustfmi-accv-2026`, forked from `ewha-seminar-2026`.
+% Every number is taken from the abstract of the cited paper; schematic plots
+% are marked as such.  Speaker notes: output_tex/notes.md (into the PPTX).
+% BUILD: pdflatex main.tex (twice)
 % ------------------------------------------------------------------------------
 \documentclass[final]{beamer}
 
@@ -53,26 +39,20 @@
 % ----------------------------------------------------------------------------------------
 % Title page metadata
 % ----------------------------------------------------------------------------------------
-\title[What's Next in Medical AI?]{What's Next in Medical AI?\\ From Deep Learning to Agentic AI}
-\subtitle{BK21 Invited Seminar, hosted by Jang-Hwan Choi}
+\title[Measuring Trust in Medical Foundation Models]{From Aggregate Metrics to Patient-Level Risk:\\ Measuring Trust in Medical Foundation Models}
+\subtitle{Invited Talk \,\textbullet\, TrustFMI Workshop at ACCV 2026}
 \author[A.~Maier]{Prof.\ Dr.-Ing.\ habil.\ Andreas Maier, Pattern Recognition Lab}
 \institute[FAU]{Friedrich-Alexander-Universität Erlangen-Nürnberg, Germany}
-\date{11 December 2026 \,\textbullet\, Ewha Womans University, Seoul}
+\date{14 December 2026 \,\textbullet\, ACCV 2026, Osaka}
 
 \begin{document}
-% no hyphenation on slides
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
 
-% --------------------------------------------------------------------------
-% Title
-% --------------------------------------------------------------------------
 \begin{frame}[t,titleimage]{-}
 \titlepage%
 \end{frame}
 
-% 2 - About the speaker
-% --------------------------------------------------------------------------
 \begin{frame}[t]{About the Speaker}{Prof.\ Dr.-Ing.\ Andreas Maier}
 \begin{columns}[T]
   \begin{column}{0.54\textwidth}
@@ -105,863 +85,196 @@
 \end{columns}
 \end{frame}
 
-% --------------------------------------------------------------------------
-% 7 - Pattern Recognition Lab (team photo, Landtag slide 5)
-% --------------------------------------------------------------------------
-\begin{frame}[plain]
-\begin{tikzpicture}[remember picture, overlay]
-  \node[anchor=center, inner sep=0pt] at (current page.center)
-    {\includegraphics[width=\paperwidth,height=\paperheight]{talk/prl_team_photo.jpg}};
-  \fill[black, opacity=0.55, path fading=north] (current page.south west) rectangle ($(current page.south east)+(0,8.0)$);
-  \node[anchor=south west, text=white, font=\sffamily\bfseries, inner sep=0pt]
-    at ($(current page.south west)+(1.3,4.4)$) {\fontsize{58}{58}\selectfont Pattern Recognition Lab};
-  \node[anchor=south west, fill=FAUBlue, fill opacity=0.85, text opacity=1, text=white,
-        font=\sffamily, inner xsep=0.5cm, inner ysep=0.35cm, align=left]
-    at ($(current page.south west)+(0.8,2.2)$)
-    {\LARGE Friedrich-Alexander-Universität Erlangen-Nürnberg};
-\end{tikzpicture}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% 8 - History (Landtag slide 6)
-% --------------------------------------------------------------------------
-\begin{frame}[t]{History of the Lab}{Know the past to understand the future}
-\vspace{1.0em}
-\begin{columns}[T]
-  \begin{column}{0.60\textwidth}
-    \begin{itemize}\itemsep=0.6em\Large
-      \item Founded in 1975, founder: Heinrich Niemann
-      \item Germany's first dedicated Pattern Recognition / Machine Learning Lab
-      \item Medical imaging as early as 1981
-      \item First computer: PDP-11/34 with 248\,kB, 2.5\,MHz
-      \item Focus: theory \& good understanding of hardware
-    \end{itemize}
-  \end{column}
-  \begin{column}{0.36\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{talk/pdp11_photo.jpg}
-  \end{column}
-\end{columns}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% 9 - Team (Landtag slide 7, recreated)
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Our Team Today}{Pattern Recognition Lab}
-\vspace{0.4em}
+% ==========================================================================
+% 3 - Opening thesis
+% ==========================================================================
+\begin{frame}[t]{Trust Needs Measurement}{Reused everywhere -- and so are their hidden properties}
+\vspace{0.8em}
 \begin{center}
-\begin{tikzpicture}[font=\sffamily]
-  % top row: secretaries | head of the lab | technician
-  \node[softbox, minimum width=8.6cm, minimum height=6.2cm, anchor=north] (s) at (-10.2,0) {};
-  \node[headbox, minimum width=8.0cm, minimum height=7.0cm, anchor=north] (h) at (0,0.6) {};
-  \node[softbox, minimum width=8.6cm, minimum height=6.2cm, anchor=north] (t) at (10.2,0) {};
-  \node[anchor=north, font=\sffamily\bfseries\Large, text=FAUBlue] at ($(s.north)+(0,-0.3)$) {Secretaries};
-  \node[anchor=north, font=\sffamily\bfseries\Large, text=white] at ($(h.north)+(0,-0.3)$) {Head of the Lab};
-  \node[anchor=north, font=\sffamily\bfseries\Large, text=FAUBlue] at ($(t.north)+(0,-0.3)$) {Technician};
-  \foreach \x/\img/\name in {-12.2/portrait_alexandra.jpg/Alexandra H., -8.2/portrait_claudia.jpg/Claudia S.,
-                             10.2/portrait_sven.png/Sven G.} {
-    \node[anchor=north, inner sep=0pt] (p) at (\x,-1.5) {\includegraphics[height=3.5cm]{talk/\img}};
-    \node[anchor=north, font=\sffamily\normalsize] at ($(p.south)+(0,-0.15)$) {\name};
-  }
-  \node[anchor=north, inner sep=0pt] (pm) at (0,-0.9) {\includegraphics[height=4.4cm]{talk/portrait_maier.jpg}};
-  \node[anchor=north, font=\sffamily\normalsize, text=white] at ($(pm.south)+(0,-0.15)$) {Prof.\ Dr.-Ing.\ Andreas Maier};
-  % bottom row
-  \node[softbox, minimum width=13.4cm, minimum height=5.4cm, anchor=north west] (b1) at (-14.5,-7.4) {};
-  \node[softbox, minimum width=13.4cm, minimum height=5.4cm, anchor=north west] (b2) at (1.1,-7.4) {};
-  \node[anchor=west, text width=12.4cm] at ($(b1.west)+(0.3,0)$) {%
-    \begin{itemize}\itemsep=0.25em\large
-      \item $\sim$60 PhD students \& 8 postdocs
-      \item 2 emeritus professors
-      \item $\sim$3\,709 master \& bachelor students
-    \end{itemize}};
-  \node[anchor=west, text width=12.4cm] at ($(b2.west)+(0.3,0)$) {%
-    \begin{itemize}\itemsep=0.25em\large
-      \item Academic partners in Europe, Asia, North/South America, Australia
-      \item Industry partners: Siemens, Fraunhofer, Adidas, Intel, Audi, IBM, and more
-    \end{itemize}};
-\end{tikzpicture}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% 10 - Research areas (Landtag slide 8, recreated)
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Research Areas}{Pattern Recognition Lab}
-\vspace{1.0em}
-\begin{center}
-\begin{tikzpicture}[font=\sffamily\bfseries\large, text=FAUBlue,
-    area/.style={softbox, minimum width=13.6cm, minimum height=2.3cm, align=center, text width=13.0cm}]
-  \node[area] at (-7.4,  0.0) {Computer Vision};
-  \node[area] at (-7.4, -3.0) {Time Series Intelligence};
-  \node[area] at (-7.4, -6.0) {Magnetic Resonance Imaging};
-  \node[area] at (-7.4, -9.0) {Data Processing for Utility Infrastructure};
-  \node[area] at ( 7.4, -0.6) {Learning Algorithms for Medical Big Data Analysis};
-  \node[area] at ( 7.4, -4.2) {Speech Processing \& Language Understanding};
-  \node[area] at ( 7.4, -7.8) {Inverse Problems \& Applications};
-\end{tikzpicture}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% 11 - Work at the lab (Landtag slide 9)
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Work at the Lab}{Impressions}
-\vspace{0.4em}
-\begin{center}
-  \includegraphics[height=5.6cm]{talk/work_1.png}\hspace{0.2cm}%
-  \includegraphics[height=5.6cm]{talk/work_2.png}\hspace{0.2cm}%
-  \includegraphics[height=5.6cm]{talk/work_3.png}\\[0.2cm]
-  \includegraphics[height=5.6cm]{talk/work_4.png}\hspace{0.2cm}%
-  \includegraphics[height=5.6cm]{talk/work_5.png}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Motion compensation (Landtag slide 10).  The two stills are the first
-% frames of the GIFs; the PowerPoint places the animated GIFs exactly on top.
-% Their position is fixed here in page coordinates, and the same numbers are
-% in build_pptx/build_pptx.py (MOTION_GIFS): x, y of the top-left corner
-% and the side length, in cm on the 33.867 x 19.05 cm page.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Motion Compensation}{Cardiac CT without motion artifacts}
-\begin{tikzpicture}[remember picture, overlay]
-  \fill[black] ($(current page.north west)+(5.4,-4.6)$) rectangle ($(current page.north west)+(28.47,-17.0)$);
-  \node[anchor=north west, inner sep=0pt] at ($(current page.north west)+(5.9,-5.1)$)
-    {\includegraphics[width=10.8cm,height=10.8cm]{talk/motion_ecg_gated.png}};
-  \node[anchor=north west, inner sep=0pt] at ($(current page.north west)+(17.17,-5.1)$)
-    {\includegraphics[width=10.8cm,height=10.8cm]{talk/motion_compensated.png}};
-  \node[anchor=north, text=white, font=\sffamily\small] at ($(current page.north west)+(16.935,-16.15)$)
-    {ECG-gated reconstruction was windowed to be visually comparable.};
-\end{tikzpicture}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Outline
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Outline}
-\begin{itemize}
-  \item What is deep learning?
-  \item What is agentic AI?
-  \item Examples from the lab
-  \item What does it mean for science?
-\end{itemize}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Slide 3 - Section divider
-% --------------------------------------------------------------------------
-\begin{frame}[t,title]{-}
-What is deep learning?
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Slide 4 - Deep Learning (4 sub-slides)
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Deep learning}{Speech}
-\begin{itemize}
-  \item Revolutionising pattern recognition and AI for more than 10~years.
-\end{itemize}
-\vspace{0.2em}
-\begin{center}
-  \includegraphics[height=.6\textheight]{img_03_03.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{Deep learning}{Image classification}
-\begin{center}
-  \includegraphics[height=.7\textheight]{img_03_04.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{Deep learning}{Learning to play}
-\begin{center}
-  \includegraphics[width=.95\textwidth]{img_03_05.png}\\[0.2em]
-  {\footnotesize [Mnih 2013]}
-\end{center}
-\vspace{0.3em}
-\begin{itemize}\itemsep=0.15em
-  \item Deep Q-Networks learn Atari games from raw pixels alone.
-  \item One agent, many games -- super-human on several titles.
-\end{itemize}
-\pause
-\vspace{0.4em}
-\begin{columns}[c]
-  \begin{column}{0.45\textwidth}
-    \centering
-    \includegraphics[height=.30\textheight]{img_03_06.jpg}\\
-    {\footnotesize AlphaGo (DeepMind, 2016)}
-  \end{column}
-  \begin{column}{0.5\textwidth}
-    \begin{itemize}\itemsep=0.15em
-      \item Self-play + Monte-Carlo tree search.
-      \item Defeats world champion Lee Sedol 4--1.
-    \end{itemize}
-  \end{column}
-\end{columns}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Slide 5 - Generative AI (4 sub-slides)
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Generative AI}{Source image}
-\begin{center}
-  \includegraphics[height=.75\textheight]{img_04_01.jpg}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{Generative AI}{Image description}
-\begin{columns}[T]
-  \begin{column}{0.32\textwidth}
-    \centering
-    \includegraphics[height=.75\textheight]{img_04_01.jpg}
-  \end{column}
-  \begin{column}{0.66\textwidth}
-    \vspace{0.4em}
-    \normalsize\itshape
-    ``An athletically built man with a serious expression stands in a
-    well-lit room with a wooden ceiling. He is wearing a blue t-shirt with
-    the phrase `SAVE THE CHUBBY UNICORNS' and an image of a rhinoceros.
-    The man is taking a selfie with a modern smartphone, capturing his
-    reflection in a mirror. In the background, one can see gym equipment
-    including dumbbells and a weight rack. There is also a hanging
-    chandelier with a unique design, illuminating the room.''
-  \end{column}
-\end{columns}
-\end{frame}
-
-\begin{frame}[t]{Generative AI}{Generated image}
-\begin{center}
-  \includegraphics[height=.75\textheight]{img_04_04.jpg}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{Generative AI}{Style variations}
-\begin{columns}[c]
-  \begin{column}{0.5\textwidth}
-    \centering
-    \includegraphics[height=.7\textheight]{img_04_06.jpg}
-  \end{column}
-  \begin{column}{0.5\textwidth}
-    \centering
-    \onslide<2->{\includegraphics[height=.7\textheight]{img_04_05.jpg}}
-  \end{column}
-\end{columns}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Slide 6 - Deep learning in medicine, trimmed for the Visual Heritage
-% audience to the science-method point (known operators) and the
-% research-to-product story (Zukunftspreis).  The three MRI reconstruction
-% image slides were dropped.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Deep learning in medicine}{Known operators}
-\vspace*{0.4em}
-\begin{center}
-\begin{tikzpicture}[
-    every node/.style={font=\normalsize},
-    transform shape, scale=1.35,
-    box/.style ={draw, rounded corners=3pt, minimum height=1.4cm,
-                 minimum width=2.6cm, align=center, thick,
-                 drop shadow={shadow xshift=0.6mm, shadow yshift=-0.6mm,
-                              opacity=0.35}},
-    train/.style={box, fill=BaseColorD, draw=BaseDarkColor},
-    known/.style={box, fill=FAUBlue!12, draw=FAUBlue},
-    arr/.style ={-{Latex[length=3mm]}, thick}
-  ]
-  \node                                 (in)  {\large $x$};
-  \node[train, right=4mm of in]         (t1)  {Trainable\\$\hat f_1$};
-  \node[known, right=5mm of t1]         (k1)  {Known op.\\$f_2$};
-  \node[train, right=5mm of k1]         (t2)  {Trainable\\$\hat f_3$};
-  \node[known, right=5mm of t2]         (k2)  {Known op.\\$f_4$};
-  \node[right=4mm of k2]                (out) {\large $\hat f(x)$};
-  \draw[arr] (in)  -- (t1);
-  \draw[arr] (t1)  -- (k1);
-  \draw[arr] (k1)  -- (t2);
-  \draw[arr] (t2)  -- (k2);
-  \draw[arr] (k2)  -- (out);
-\end{tikzpicture}\\[0.5em]
-{\small Mix \emph{trainable} layers with deterministic operators
-(Fourier transform, gradient descent, projection, \dots).}
-\end{center}
-\pause
-\vspace{0.5em}
-\begin{block}{Theorem -- known operators reduce the error bound}
-For $f=f_n\circ\dots\circ f_1$ approximated by
-$\hat f=\hat f_n\circ\dots\circ \hat f_1$ with per-layer errors
-$\varepsilon_i$ and Lipschitz constants $\hat L_j$,
-\[
-  \varepsilon(\hat f) \;\leq\;
-  \sum_{i=1}^{n}\Bigl(\prod_{j=i+1}^{n}\hat L_j\Bigr)\,\varepsilon_i .
-\]
-Replacing $\hat f_k$ with the \emph{known} $f_k$ forces
-$\varepsilon_k=0$ and strictly tightens this bound.
-\end{block}
-\vspace{-0.3em}
-\begin{center}\footnotesize
-  Maier et al., \emph{Nature Machine Intelligence}, 2019.
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{Deep learning in medicine}{Recognition}
-\begin{columns}[c]
-  \begin{column}{0.35\textwidth}
-    \centering
-    \includegraphics[height=.72\textheight,keepaspectratio]{siemens01.jpg}
-  \end{column}
-  \begin{column}{0.62\textwidth}
-    \centering
-    \includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{siemens02.jpg}
-  \end{column}
-\end{columns}
-\vspace{0.4em}
-\begin{center}
-  Deutscher Zukunftspreis -- low-field MRI made possible by deep learning.
-\end{center}
-\end{frame}
-
-% (The "Deep learning in visual heritage" / Odeuropa slide from the Visual
-% Heritage deck is dropped for the PULS audience.)
-
-% --------------------------------------------------------------------------
-% Slide 7 - Section divider
-% --------------------------------------------------------------------------
-\begin{frame}[t,title]{-}
-What is agentic AI?
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Slide 8 - What is agentic AI? Intro (3 sub-slides)
-% --------------------------------------------------------------------------
-\begin{frame}[t]{What is agentic AI?}{A simple question}
-\vspace*{0.6em}
-\begin{flushleft}
-  {\Huge\itshape\textquotedblleft How do you drive a car?\textquotedblright}
-\end{flushleft}
-\vspace*{0.6em}
-{\large\color{BaseDarkColor}\itshape Thought for a few seconds\dots}
-\vspace*{1.4em}
-\begin{itemize}\large
-  \item A classic prompt to a large language model.
-  \item After a short ``thinking pause'' the answer arrives as
-        long-form running text.
-  \item No tools, no actions -- the model just \emph{describes} how to drive.
-\end{itemize}
-\end{frame}
-
-\begin{frame}[t]{What is agentic AI?}{Long text answer of an LLM}
-\normalsize
-To drive a car, follow these steps:
-\begin{itemize}\itemsep=0.3em
-  \item \textbf{Get in and adjust:} fasten your \textbf{seat belt}, set the
-        \textbf{seat} and \textbf{mirrors} so you can see the road clearly.
-  \item \textbf{Start the engine:} press the \textbf{brake pedal}, turn the
-        key or push the start button. Make sure the gear selector is in
-        \textbf{Park (P)} or \textbf{Neutral (N)}.
-  \item \textbf{Engage a gear:} for an automatic, move the lever to
-        \textbf{Drive (D)}; for a manual, press the \textbf{clutch} and
-        select \textbf{1st gear}.
-  \item \textbf{Release the parking brake} and slowly lift your foot off
-        the brake. Gently press the \textbf{accelerator} to move forward.
-  \item \textbf{Steer} smoothly with both hands and \textbf{check mirrors}
-        regularly. Keep a safe distance from the vehicle in front.
-  \item \textbf{To stop:} ease off the accelerator, press the brake, and
-        bring the car to a complete stop. Shift to \textbf{Park} and apply
-        the parking brake before turning off the engine.
-\end{itemize}
-\vspace{0.6em}
-\begin{center}\itshape\color{BaseDarkColor}
-Always observe traffic rules and adapt your driving to road and weather.
-\end{center}
-\vspace{0.4em}
-\hfill\textbf{$\Rightarrow$ Lots of words, but no \emph{action}.}\hfill\,
-\end{frame}
-
-\begin{frame}[t]{What is agentic AI?}{From language model to agent}
-\begin{columns}[c]
-  \begin{column}{0.48\textwidth}
-    \centering
-    \includegraphics[height=.4\textheight]{img_07_03.jpg}\\[0.3em]
-    \footnotesize Moritz Zaiss
-  \end{column} \pause
-  \begin{column}{0.48\textwidth}
-    \centering
-    \includegraphics[height=.76\textheight,keepaspectratio]{img_07_01.png}
-    \vspace{-0.5cm}
-    \begin{center}
-  {\footnotesize Zaiss et al., \emph{GPT4MR}, 2024.}
-\end{center}
-  \end{column}
-\end{columns}
-\vspace{0.2em}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Slide 9 - Spin-echo EPI: 3 model attempts (4 sub-slides, animated)
-% --------------------------------------------------------------------------
-\begin{frame}[t]{What is agentic AI?}{Task for the models}
-\vspace*{0.4em}
-\begin{center}
-  \begin{minipage}{.92\textwidth}
-    \large\itshape
-    \textquotedblleft Code a spin echo EPI (64$\times$64,
-    fov\,=\,(0.2,\,0.2,\,0.08)\,m,
-    TE\,=\,150\,ms)!\textquotedblright
-  \end{minipage}
-\end{center}
-\vspace*{0.6em}
-\begin{itemize}\large\itemsep=0.3em
-  \item \textbf{Spin-echo EPI} -- an advanced MRI sequence used for
-        diffusion and functional imaging.
-  \item Three models receive the \emph{same} natural-language
-        instruction and must produce runnable Python code.
-  \item Contestants:
-\end{itemize}
-\vspace*{0.2em}
-\begin{center}
-\begin{tikzpicture}[
-    every node/.style={font=\large\bfseries},
-    box/.style={draw, rounded corners=3pt, thick,
-                minimum height=1.9cm, minimum width=6.4cm,
-                text width=6.0cm, align=center,
-                drop shadow={shadow xshift=0.7mm, shadow yshift=-0.7mm,
-                             opacity=0.35}}
-  ]
-  \node[box, fill=FAUBlue!12, draw=FAUBlue] (h)               {Human\\\normalsize\mdseries reference};
-  \node[box, fill=BaseColorD, draw=BaseDarkColor,  right=12mm of h]  (g) {GPT-4o\\\normalsize\mdseries OpenAI};
-  \node[box, fill=BaseColorC, draw=BaseDarkColor,right=12mm of g]  (k) {GROK-3-think\\\normalsize\mdseries xAI};
-\end{tikzpicture}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{What is agentic AI?}{Human baseline}
-\begin{center}
-  \includegraphics[height=.78\textheight]{img_08_02.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{What is agentic AI?}{GPT-4o attempt}
-\begin{center}
-  \includegraphics[height=.78\textheight]{img_08_03.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{What is agentic AI?}{GROK-3-think attempt}
-\begin{center}
-  \includegraphics[height=.78\textheight]{img_08_04.png}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Sub-section divider before Agent4MR results
-% --------------------------------------------------------------------------
-\begin{frame}[t,title]{-}
-How about real agentic AI?
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Slide 10 - Agent4MR results (4 sub-slides)
-% --------------------------------------------------------------------------
-\begin{frame}[t]{What is agentic AI?}{LLM vs.\ Agent4MR}
-\begin{center}
-  \includegraphics[height=.78\textheight]{img_09_01.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{What is agentic AI?}{Interactions per model}
-\begin{center}
-  \includegraphics[width=.92\textwidth]{img_09_02.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{What is agentic AI?}{Cost comparison}
-\begin{center}
-  \includegraphics[height=.78\textheight]{img_09_03.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{What is agentic AI?}{Iterative progress}
-\begin{columns}[c]
-  \begin{column}{0.6\textwidth}
-    \centering
-    \includegraphics[height=.78\textheight]{img_09_04.png}
-  \end{column}
-  \begin{column}{0.4\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{img_09_05.png}
-  \end{column}
-\end{columns}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% (Three "adaptive AI in practice" sub-slides -- Patient information,
-% Adaptive systems, From sketch to diagram -- dropped for DLDxHealth: the
-% 15-min slot leaves no room for them.)
-% --------------------------------------------------------------------------
-
-% --------------------------------------------------------------------------
-% Slide 12 - Vibe coding & advanced AI techniques (4 sub-slides)
-% --------------------------------------------------------------------------
-\begin{frame}[t]{What is agentic AI?}{Vibe coding}
-\begin{center}
-  \includegraphics[height=.78\textheight]{img_11_01.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{What is agentic AI?}{Advanced AI-assisted techniques}
-\begin{center}
-  \includegraphics[height=.78\textheight]{img_11_02.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{What is agentic AI?}{Markdown-driven quality gates}
-\begin{center}
-  \includegraphics[height=.78\textheight]{img_11_03.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{What is agentic AI?}{Textbook}
-\begin{columns}[c]
-  \begin{column}{0.5\textwidth}
-    \centering
-    \includegraphics[height=.78\textheight]{img_11_04.png}
-  \end{column}
-  \begin{column}{0.5\textwidth}
-    \centering
-    \includegraphics[height=.6\textheight]{img_11_05.png}
-  \end{column}
-\end{columns}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Agent M -- the companion tool to the Vibe Coding book.  Full-slide
-% screenshot of akmaier.github.io/agent-m (1600x900 viewport, loaded live
-% with the project's progress card: six stages, % to first release).
-% --------------------------------------------------------------------------
-\begin{frame}[t]{What is agentic AI?}{Agent M -- companion tool to \emph{Vibe Coding}}
-\begin{center}
-  \includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{agentm_screenshot.png}\\[0.15em]
-  {\small\ttfamily akmaier.github.io/agent-m}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Slide 13 - Section divider
-% --------------------------------------------------------------------------
-\begin{frame}[t,title]{-}
-Almost everything is easy now\dots
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Slide 14 - Almost everything is easy now (4 sub-slides)
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Almost everything is easy now\dots}{China and AI}
-\begin{center}
-  \includegraphics[height=.78\textheight]{img_13_01.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{Almost everything is easy now\dots}{Conference shares}
-\begin{center}
-  \includegraphics[width=.9\textwidth]{img_13_02.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{Almost everything is easy now\dots}{ConferenceStats workflow}
-\begin{center}
-  \includegraphics[height=.78\textheight]{img_13_03.png}
-\end{center}
-\end{frame}
-
-\begin{frame}[t]{Almost everything is easy now\dots}{Conference contributions from China}
-\begin{center}
-  \includegraphics[height=.78\textheight]{img_13_04.png}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% UnderstandingVCS (1/2) -- the Atari paper, arXiv:2606.22447 (slide from
-% puls-retreat-2026, facts updated 2026-12-11): 64/64 games bit-exact, RAM over
-% 30 and pixels over 60 frames (jutari_paper/tpami/main.tex); 984 commits.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{UnderstandingVCS}{A differentiable Atari 2600 -- built by agents, proven bit-exact}
-\vspace{0.5em}
-\begin{columns}[T]
-  \begin{column}{0.60\textwidth}
-    \begin{itemize}\itemsep=0.6em\large
-      \item \textbf{Two differentiable ports} of the Atari 2600
-            VCS -- in JAX and in Julia.
-      \item Checked against \textbf{xitari}, an independent C++
-            emulator that is not part of the project.
-      \item \textbf{Ground truth for XAI}: score interpretability
-            methods against a machine we know \emph{exactly}.
-    \end{itemize}
-    \vspace{1.0em}
-    {\large\itshape\color{FAUBlue}
-     ``Hallucinated code does not accidentally match\\
-     an external reference to the bit.''}
-  \end{column}
-  \begin{column}{0.38\textwidth}
-    \centering
-    {\fontsize{34}{34}\selectfont\bfseries\color{FAUBlue} 64\,/\,64}\\[0.15em]
-    {\small games bit-exact: RAM over 30,\\ screen over 60 frames}\\[0.9em]
-    {\fontsize{34}{34}\selectfont\bfseries\color{FAUBlue} 16\,k}\\[0.15em]
-    {\small lines of code in one week}\\[0.9em]
-    {\fontsize{34}{34}\selectfont\bfseries\color{FAUBlue} 984}\\[0.15em]
-    {\small commits with the open\\ prompt\,$\rightarrow$\,code log}
-  \end{column}
-\end{columns}
-\vfill
-\begin{center}\small\color{BaseDarkColor}
-  Maier, Bayer, Krauss, \emph{A Differentiable Atari VCS: A Complex, Fully Known Ground Truth
-  for Explainable AI}, arXiv:2606.22447\\
-  {\ttfamily akmaier.github.io/UnderstandingVCS}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% UnderstandingVCS (2/2) -- the result.  Static frame in the PDF; the PPTX
-% overlays the animated GIF (figures/vcs_si_compare.gif).  Keep the body to the
-% image only: build_pptx.py places the GIF from the image's bounding box.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{UnderstandingVCS}{Space Invaders -- C++ reference vs.\ our Julia port: zero difference}
-\vspace{0.6em}
-\begin{center}
-  \includegraphics[width=\textwidth,height=.74\textheight,keepaspectratio]{vcs_si_compare.png}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Section divider
-% --------------------------------------------------------------------------
-\begin{frame}[t,title]{-}
-Examples from the lab
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Deep Risk Estimator -- A. Maier, M. Hasan, P. Conrad, P. A. Perez-Toro,
-% arXiv:2605.08517 (May 2026).  Bound: Theorem 1, Eq. (deep-risk-barron).
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Deep Risk Estimator}{How much training data does a network need?}
-\vspace{0.3em}
-\begin{center}
-\scalebox{2.35}{\fontsize{10}{12}\selectfont$\displaystyle
-  \underbrace{\mathbb{E}\,\bigl\lVert f-\hat f\,\bigr\rVert_2^2}_{\text{expected error}}
-  \;\leq\;
-  \sum_{\substack{\text{learned}\\\text{layers}\;l}} A_l\,\Bigl(\,
-  \underbrace{\frac{C_l^2}{n_l}}_{\text{model too small}}
-  +\;
-  \underbrace{\kappa_l\,\frac{p_l\,\log N}{N}}_{\text{too little data}}
-  \,\Bigr)$}
-\vspace{1.8em}
-
-\begin{tikzpicture}[font=\sffamily\large,
-    bx/.style={rounded corners=5pt, line width=1pt, minimum height=1.9cm, minimum width=4.6cm, align=center},
-    tr/.style={bx, draw=BaseDarkColor, fill=BaseColorD},
-    kn/.style={bx, draw=FAUBlue, fill=FAUBlue!12},
+\begin{tikzpicture}[font=\sffamily,
+    fm/.style={circle, fill=FAUBlue, text=white, minimum size=4.2cm, align=center, font=\sffamily\Large\bfseries},
+    task/.style={draw=FAUBlue, line width=1pt, rounded corners=5pt, fill=BaseColorC, minimum width=5.4cm,
+                 minimum height=1.6cm, align=center, font=\sffamily\large},
+    hid/.style={draw=BaseDarkColor, dashed, line width=1pt, rounded corners=5pt, fill=BaseColorD,
+                text width=8.2cm, align=center, font=\sffamily\large, inner sep=3mm},
     arr/.style={-{Latex[length=3.5mm]}, line width=1.6pt, draw=FAUBlue}]
-  \node (x) {$x$};
-  \node[tr, right=8mm of x] (a) {Trainable};
-  \node[kn, right=8mm of a] (b) {\textbf{Known operator}};
-  \node[tr, right=8mm of b] (c) {Trainable};
-  \node[kn, right=8mm of c] (d) {\textbf{Known operator}};
-  \node[right=8mm of d] (y) {$\hat f(x)$};
-  \foreach \u/\w in {x/a,a/b,b/c,c/d,d/y} \draw[arr] (\u) -- (\w);
-  \node[below=2mm of a, text=BaseDarkColor] {adds risk};
-  \node[below=2mm of b, text=FAUBlue] {\textbf{adds zero}};
-  \node[below=2mm of c, text=BaseDarkColor] {adds risk};
-  \node[below=2mm of d, text=FAUBlue] {\textbf{adds zero}};
-\end{tikzpicture}
+  \node[fm] (f) at (0,0) {Foundation\\model};
+  \foreach \t/\y [count=\k] in {{Diagnosis}/2.6, {Segmentation}/0.9, {Report generation}/-0.8, {Retrieval}/-2.5}
+    {\node[task] (t\k) at (8.6,\y) {\t}; \draw[arr] (f) -- (t\k.west);}
+  \node[hid] (h) at (-10.2,1.3) {\textbf{What it inherits}\\[0.2em] identity signal, shortcuts,\\ subgroup gaps, memorised patients};
+  \node[hid] (m) at (-10.2,-1.9) {\textbf{What we report}\\[0.2em] one aggregate number};
+  \draw[arr, draw=BaseDarkColor, dashed] (h.east) -- (f);
+\end{tikzpicture}\\[1.4em]
+{\LARGE\bfseries\color{FAUBlue} An average is not a safety property.}
 \end{center}
-\vspace{0.5em}
-\begin{itemize}\itemsep=0.4em\large
-  \item $N$ training samples, $p_l$ trainable weights: every weight we do not learn saves data.
-  \item 2019: known operators reduce the \emph{maximum} error. Now: they reduce the \textbf{expected} error.
+\end{frame}
+
+\begin{frame}[t]{Outline}
+\vspace{1.0em}
+\begin{itemize}\itemsep=0.9em\Large
+  \item Medical data are biometric
+  \item The average hides the patient
+  \item Trust can be engineered -- and measured
+  \item Generative and multimodal models: evaluate the task
+  \item Openness creates an obligation to audit
 \end{itemize}
-\vfill
-\begin{center}
-  {\small\color{BaseDarkColor} Maier, Hasan, Conrad, P\'erez-Toro, \emph{A Deep Risk Estimator for Known Operator Learning}, arXiv:2605.08517}
-\end{center}
 \end{frame}
 
-% --------------------------------------------------------------------------
-% Deep Risk Estimator -- CT at 256 x 256, 90 views.  Weights: V*B = 23,040 vs.
-% H^2*V*B = 1,509,949,440 (ratio H^2 = 65,536).  Panels: first test phantom,
-% seed 1, github.com/akmaier/KnownOperatorCT, sample_efficiency_256.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Deep Risk Estimator}{Same CT task, 65,000 times fewer weights}
-\vspace{0.1em}
-\begin{center}
-\begin{tikzpicture}[font=\sffamily, im/.style={inner sep=0pt, draw=BaseColor, line width=0.8pt}]
-  \foreach \i/\n/\t in {0/4/{4}, 1/16/{16}, 2/256/{256}, 3/2048/{2,048}} {
-    \node[im] (k\i) at (4.65*\i,0)     {\includegraphics[width=4.4cm]{talk/risk_ko_\n.png}};
-    \node[im] (f\i) at (4.65*\i,-4.65) {\includegraphics[width=4.4cm]{talk/risk_fc_\n.png}};
-    \node[above=1mm of k\i, font=\sffamily\large\bfseries, text height=1.6ex, text depth=0.4ex] {\t};
-  }
-  \node[font=\sffamily\large] at (6.975,3.6) {training images};
-  \node[anchor=east, align=right, font=\sffamily\large, text=FAUBlue] at (-2.5,0)
-    {\textbf{Known operator}\\23,040 weights};
-  \node[anchor=east, align=right, font=\sffamily\large, text=BaseDarkColor] at (-2.5,-4.65)
-    {\textbf{Fully connected}\\1.5 billion weights};
-  \node[im] (t) at (19.2,-2.325) {\includegraphics[width=4.4cm]{talk/risk_truth.png}};
-  \node[above=1mm of t, font=\sffamily\large\bfseries] {truth};
-\end{tikzpicture}
-\end{center}
-\vfill
-\begin{center}
-  {\small\color{BaseDarkColor} 256\,$\times$\,256 phantoms, 90 views \,\textbullet\, {\ttfamily github.com/akmaier/KnownOperatorCT}}
-\end{center}
+% ==========================================================================
+% Section 1 - biometric
+% ==========================================================================
+\begin{frame}[t,title]{-}
+Medical data are biometric
 \end{frame}
 
-% --------------------------------------------------------------------------
-% Deep Risk Estimator -- test rRMSE vs. number of training images at 256^2,
-% mean over 50 test images and 3 seeds (fc_ko_sweep_log.json).  "Order of
-% magnitude fewer samples", calibrated bound and the 128^2 limit: paper,
-% Sections 5-7 (128^2, N = 2048: dense 0.048, known operator 0.055).
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Deep Risk Estimator}{16 training images beat 2,048}
-\vspace{0.4em}
+% Packhäuser et al., Sci Rep 2022, doi:10.1038/s41598-022-19045-3 (abstract)
+\begin{frame}[t]{Medical Data Are Biometric}{A chest X-ray identifies its patient}
+\vspace{0.6em}
 \begin{columns}[T]
-  \begin{column}{0.57\textwidth}
-    \centering
-    \begin{tikzpicture}[font=\sffamily, x=1.42cm, y=10.2cm,
-        ax/.style={font=\sffamily\normalsize, text height=1.6ex, text depth=0.4ex}]
-      % x = log2(N), y = log10(error) + 1.6
-      \foreach \v/\l in {0.077/0.03, 0.378/0.06, 0.6/0.10, 0.901/0.20}
-        {\draw[BaseColorC, line width=0.8pt] (1.5,\v) -- (11.4,\v); \node[ax, anchor=east] at (1.4,\v) {\l};}
-      \foreach \x/\l in {2/4,4/16,6/64,8/256,10/{1,024}}
-        {\draw[BaseDarkColor] (\x,0) -- (\x,-0.015); \node[ax, anchor=north] at (\x,-0.02) {\l};}
-      \node[ax, anchor=north] at (11.35,-0.02) {2,048};
-      \draw[BaseDarkColor, line width=1pt] (1.5,0) -- (11.4,0) (1.5,0) -- (1.5,0.96);
-      \draw[FAUBlue, dashed, line width=1pt] (4,0.148) -- (11.4,0.148);
-      \draw[BaseDarkColor, line width=2.6pt] (2,0.875) -- (4,0.745) -- (6,0.578) -- (8,0.422) -- (10,0.274) -- (11,0.205);
-      \draw[FAUBlue, line width=2.6pt] (2,0.380) -- (4,0.148) -- (6,0.091) -- (8,0.089) -- (10,0.091) -- (11,0.090);
-      \foreach \p in {(2,0.875),(4,0.745),(6,0.578),(8,0.422),(10,0.274),(11,0.205)} \fill[BaseDarkColor] \p circle (4pt);
-      \foreach \p in {(2,0.380),(4,0.148),(6,0.091),(8,0.089),(10,0.091),(11,0.090)} \fill[FAUBlue] \p circle (4pt);
-      \node[anchor=west, font=\sffamily\large\bfseries, text=BaseDarkColor] at (6.2,0.64) {Fully connected};
-      \node[anchor=west, font=\sffamily\large\bfseries, text=FAUBlue] at (2.2,0.43) {Known operator};
-      \node[ax] at (6.45,-0.135) {training images};
-      \node[ax, rotate=90] at (0.15,0.48) {test error (relative RMSE)};
-    \end{tikzpicture}
-  \end{column}
-  \begin{column}{0.41\textwidth}
-    \vspace{0.8em}
-    \begin{itemize}\itemsep=0.8em\large
-      \item Full quality with roughly \textbf{ten times less} training data.
-      \item The calibrated bound follows the measured error.
-      \item A small pilot study can predict \textbf{how much data you need}.
-      \item \textbf{Limit:} at 128\,$\times$\,128 pixels, the fully connected
-            network catches up at 2,048 images.
-    \end{itemize}
-  \end{column}
-\end{columns}
-\vfill
-\begin{center}
-  {\small\color{BaseDarkColor} 256\,$\times$\,256 phantoms, mean of 50 test images and three seeds \,\textbullet\, arXiv:2605.08517}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Slide 15a-c - Agent4CT (India branch insertion: project intro, leaderboard,
-% structured software process).  Source: github.com/akmaier/Agent4CT.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Agent4CT}{All deep-learning CT methods, in one weekend}
-\vspace{0.2em}
-\begin{columns}[T]
-  \begin{column}{0.65\textwidth}
+  \begin{column}{0.55\textwidth}
     \centering
     \begin{tikzpicture}[font=\sffamily,
-        hub/.style={circle, fill=FAUBlue, text=white, minimum size=3.9cm, inner sep=1mm, align=center,
-                    font=\sffamily\normalsize},
-        cat/.style={draw=FAUBlue, line width=1pt, rounded corners=5pt, fill=BaseColorC,
-                    text width=6.9cm, minimum height=2.1cm, align=center, inner sep=1.5mm},
-        lnk/.style={thick, draw=FAUBlue!60}]
-      \node[hub] (h) at (0,0) {\textbf{\Large Agent4CT}\\[0.2em]5 agents\\5 CT challenges\\shared\\scratch pad};
-      \foreach \pos/\head/\list [count=\i] in {
-          {-6.6, 3.5}/Analytical/{FBP (PyroNN)},
-          {-6.6, 0.0}/Classical iterative/{TV; Wu et~al.\ 2015},
-          {-6.6,-3.5}/Neural fields/{NAF; R2Gaussian},
-          { 6.6, 3.5}/Variational \& unrolled/{VN; Primal-Dual; ITNet},
-          { 6.6, 0.0}/Denoising/{Self-supervised dual-domain U-Net; trainable bilateral filters},
-          { 6.6,-3.5}/Foundation \& diffusion/{RAM; DDPM; diffusion priors; U-Swin}} {
-        \node[cat] (c\i) at (\pos) {\textbf{\head}\\[0.15em]{\normalsize \list}};
-        \draw[lnk] (h) -- (c\i);
-      }
+        img/.style={draw=BaseDarkColor, line width=1pt, fill=BaseColorD, minimum width=3.4cm, minimum height=4.0cm,
+                    align=center, font=\sffamily\normalsize, rounded corners=3pt},
+        net/.style={draw=FAUBlue, line width=1pt, fill=BaseColorC, minimum width=3.4cm, minimum height=1.6cm,
+                    align=center, rounded corners=5pt, font=\sffamily\large},
+        arr/.style={-{Latex[length=3mm]}, line width=1.5pt, draw=FAUBlue}]
+      \node[img] (a) at (0,2.4)  {chest X-ray\\ 2008};
+      \node[img] (b) at (0,-2.4) {chest X-ray\\ 2018};
+      \node[net] (n1) at (5.2,2.4)  {shared\\ CNN};
+      \node[net] (n2) at (5.2,-2.4) {shared\\ CNN};
+      \node[circle, fill=FAUBlue, text=white, minimum size=3.0cm, align=center, font=\sffamily\large\bfseries] (q) at (10.6,0) {same\\ patient?};
+      \draw[arr] (a) -- (n1); \draw[arr] (b) -- (n2); \draw[arr] (n1) -- (q); \draw[arr] (n2) -- (q);
+      \draw[dashed, BaseDarkColor, line width=1pt] (n1) -- node[right, font=\sffamily\normalsize, text=BaseDarkColor] {shared weights} (n2);
     \end{tikzpicture}
   \end{column}
-  \begin{column}{0.33\textwidth}
-    \vspace{0.6em}
-    \begin{tikzpicture}[font=\sffamily,
-        bx/.style={rounded corners=6pt, thick, inner sep=3.5mm, text width=8.8cm, align=center}]
-      \node[bx, draw=BaseDarkColor, fill=BaseColorD] (a) at (0,0)
-        {\large Classical re-implementation\\[0.2em]
-         {\fontsize{26}{28}\selectfont\bfseries\color{BaseDarkColor} $\approx$\,1 month}\\[0.1em]
-         \normalsize per method -- 15 methods};
-      \node[bx, draw=FAUBlue, fill=BaseColorC, below=7mm of a] (b)
-        {\large Agent4CT\\[0.2em]
-         {\fontsize{26}{28}\selectfont\bfseries\color{FAUBlue} one weekend}\\[0.1em]
-         \normalsize all of them};
-      \draw[-{Latex[length=3mm]}, very thick, draw=FAUBlue] (a) -- (b);
-      \node[below=6mm of b, text width=8.8cm, align=center, font=\sffamily\large]
-        {the work of \textbf{15--20 PhD theses}\\{\normalsize\color{BaseDarkColor}(re-implementation only)}};
-    \end{tikzpicture}
-  \end{column}
-\end{columns}
-\vfill
-\begin{center}
-  {\small\ttfamily github.com/akmaier/Agent4CT}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Agent4CT -- the loop.  Steps: paper Fig. 1; 26 methods, ~1,100 iterations,
-% ~134 GPU-hours, 20 min per iteration: paper Sec. 3 (effort) and 2.1.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Agent4CT}{One loop, one frozen metric}
-\vspace{0.4em}
-\begin{columns}[T]
-  \begin{column}{0.66\textwidth}
-    \centering
-    \begin{tikzpicture}[font=\sffamily,
-        st/.style={draw=FAUBlue, line width=1pt, rounded corners=5pt, fill=BaseColorC,
-                   text width=5.9cm, minimum height=2.5cm, align=center, inner sep=1.5mm, font=\sffamily\large},
-        arr/.style={-{Latex[length=3.5mm]}, line width=1.8pt, draw=FAUBlue}]
-      \node[st] (a) at (0,0)        {\textbf{1.\ Read}\\the last result};
-      \node[st] (b) at (7.3,0)      {\textbf{2.\ Diagnose}\\name the failure};
-      \node[st] (c) at (14.6,0)     {\textbf{3.\ Edit}\\change \emph{one} thing};
-      \node[st] (d) at (14.6,-6.6)  {\textbf{4.\ Predict}\\state the hypothesis};
-      \node[st] (e) at (7.3,-6.6)   {\textbf{5.\ Run}\\one 20-minute job};
-      \node[st] (f) at (0,-6.6)     {\textbf{6.\ Score}\\keep or discard};
-      \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
-      \draw[arr] (d) -- (e); \draw[arr] (e) -- (f); \draw[arr] (f) -- (a);
-      \node[align=center, font=\sffamily\large, text=FAUBlue] at (7.3,-3.3)
-        {\textbf{Grounded in physics:}\\ every method uses the same\\ differentiable CT projector};
-    \end{tikzpicture}
-  \end{column}
-  \begin{column}{0.32\textwidth}
-    \vspace{0.2em}
+  \begin{column}{0.43\textwidth}
     \begin{tikzpicture}[font=\sffamily,
         tile/.style={draw=FAUBlue, line width=1pt, rounded corners=6pt, fill=BaseColorD,
-                     text width=8.4cm, inner sep=3.6mm, align=left}]
-      \node[tile] (a) at (0,0) {\bignum{26}\hspace{0.4em}{\large CT methods}};
-      \node[tile, below=6mm of a] (b) {\bignum{$\sim$1,100}\hspace{0.4em}{\large iterations}};
-      \node[tile, below=6mm of b] (c) {\bignum{$\sim$134}\hspace{0.4em}{\large GPU hours}};
-      \node[tile, below=6mm of c] (d) {\bignum{0}\hspace{0.4em}{\large lines coded by hand}};
+                     text width=12.0cm, inner sep=3mm, align=left}]
+      \node[tile] (a) at (0,0) {\bignum{0.994}\hspace{0.5em}{\large AUC, patient verification}};
+      \node[tile, below=4mm of a] (b) {\bignum{112,120}\hspace{0.5em}{\large images, 30,805 patients}};
+      \node[tile, below=4mm of b] (c) {\bignum{10+}\hspace{0.5em}{\large years between scans}};
+      \node[tile, below=4mm of c] (d) {\bignum{0.987}\hspace{0.5em}{\large AUC on external datasets}};
     \end{tikzpicture}
   \end{column}
 \end{columns}
 \vfill
 \begin{center}
-  {\small\color{BaseDarkColor} Maier et al., \emph{Agentic Autoresearch for CT Reconstruction}, 2026 \,\textbullet\,
-   {\ttfamily akmaier.github.io/Agent4CT}}
+  {\large\bfseries\color{FAUBlue} Removing names and dates does not anonymise the image.}\\[0.15em]
+  {\small\color{BaseDarkColor} Packhäuser et al., \emph{Scientific Reports} 12:14851, 2022 \,\textbullet\, ChestX-ray14, CheXpert, COVID-19 Image Data Collection}
 \end{center}
 \end{frame}
 
-% --------------------------------------------------------------------------
-% Agent4CT -- the reversal.  Ranks: paper Table 2 (noiseless vs. noisy breast
-% board, I0 = 1e5, 200 test cases, same trained models).  Methods with hr = 0
-% on the noisy board share the last place.  Panels: paper Fig. 4, central crop,
-% one test case (SSIM 0.999 -> 0.301 and 0.995 -> 0.986).
-% --------------------------------------------------------------------------
+% Speech: Tayebi Arasteh et al. arXiv:2204.06450; ultrasound: Gäbler et al. EMBC 2023
+\begin{frame}[t]{Medical Data Are Biometric}{Not only X-rays: voice and ultrasound}
+\vspace{0.8em}
+\begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Pathological speech}
+      \begin{itemize}\itemsep=0.4em\large
+        \item Speaker verification on more than \textbf{3,800} patients.
+        \item Mean equal error rate \textbf{0.89\,\%}.
+        \item Pathological speech is \textbf{easier} to re-identify than healthy speech (e.g.\ dysphonia).
+      \end{itemize}
+    \end{block}
+    {\small\color{BaseDarkColor} Tayebi Arasteh et al., \emph{Sci.\ Rep.} 2023}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Fetal ultrasound}
+      \begin{itemize}\itemsep=0.4em\large
+        \item \textbf{6,491} images from \textbf{1,088} pregnancies.
+        \item Re-identification mAP \textbf{68.8\,\%}, rank-10 precision up to \textbf{95.6\,\%}.
+        \item Networks rely on anatomy, not on markers.
+      \end{itemize}
+    \end{block}
+    {\small\color{BaseDarkColor} Gäbler et al., IEEE EMBC 2023}
+  \end{column}
+\end{columns}
+\vfill
+\begin{center}
+  {\large\bfseries\color{FAUBlue} Foundation models are pretrained on exactly these public corpora.}\\[0.2em]
+  {\large Evaluate not only what a representation predicts, but what it \emph{retains}.}
+\end{center}
+\vspace{0.3em}
+\end{frame}
+
+% ==========================================================================
+% Section 2 - the average hides the patient
+% ==========================================================================
+\begin{frame}[t,title]{-}
+The average hides the patient
+\end{frame}
+
+% Bhat et al., AUCReshaping, Sci Rep 2023, doi:10.1038/s41598-023-48482-x.  Curves are schematic.
+\begin{frame}[t]{The Average Hides the Patient}{Same AUC, different clinical behaviour}
+\vspace{0.4em}
+\begin{columns}[T]
+  \begin{column}{0.50\textwidth}
+    \centering
+    \begin{tikzpicture}[font=\sffamily, scale=1.0]
+      \fill[FAUBlue!10] (0,0) rectangle (1.6,10);
+      \node[font=\sffamily\normalsize\bfseries, text=FAUBlue, align=center, anchor=north] at (0.8,-0.2) {clinical\\region};
+      \draw[BaseDarkColor, line width=1pt, -{Latex[length=3mm]}] (0,0) -- (10.6,0) node[below left=1mm and 0mm, font=\sffamily\normalsize] {1 -- specificity};
+      \draw[BaseDarkColor, line width=1pt, -{Latex[length=3mm]}] (0,0) -- (0,10.6) node[above right, font=\sffamily\normalsize] {sensitivity};
+      \draw[BaseColorB, dashed] (0,0) -- (10,10);
+      \draw[FAUBlue, line width=3pt] (0,0) .. controls (0.3,7.0) and (2.5,9.2) .. (10,10);
+      \draw[BaseDarkColor, line width=3pt] (0,0) .. controls (1.6,3.2) and (1.0,9.6) .. (10,10);
+      \node[font=\sffamily\large\bfseries, text=FAUBlue] at (6.6,3.8) {\rule[0.5ex]{1.2cm}{3pt}\; model A};
+      \node[font=\sffamily\large\bfseries, text=BaseDarkColor] at (6.6,2.9) {\rule[0.5ex]{1.2cm}{3pt}\; model B};
+      \node[font=\sffamily\normalsize, text=BaseDarkColor] at (6.6,2.0) {schematic: similar AUC};
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \vspace{0.8em}
+    \begin{itemize}\itemsep=0.8em\large
+      \item AU-ROC averages over \emph{all} operating points; screening needs \textbf{sensitivity at high specificity}.
+      \item \textbf{AUCReshaping} reshapes the ROC curve only inside that range: \textbf{2--40\,\%} more sensitivity at high specificity.
+      \item Fairness, too: in \textbf{117} chest X-ray models, no race gap in AUROC was significant --
+            but the gap in false positives at the shared threshold was, in \textbf{107} (median 12 per 100).
+    \end{itemize}
+    \vspace{0.5em}
+    {\small\color{BaseDarkColor} Bhat, \dots, Packhäuser, \dots, Maier, \emph{Sci.\ Rep.} 2023 \,\textbullet\, Lotfinia, Truhn, Maier, Tayebi Arasteh, arXiv:2608.25981}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% Knolle et al., Nature 2026, doi:10.1038/s41586-026-10688-0 (abstract).  Histogram is schematic.
+\begin{frame}[t]{The Average Hides the Patient}{Privacy risk is a distribution, not a number}
+\vspace{0.4em}
+\begin{columns}[T]
+  \begin{column}{0.50\textwidth}
+    \centering
+    \begin{tikzpicture}[font=\sffamily, x=1cm, y=1cm]
+      \foreach \x/\h in {0/0.4,1/1.6,2/4.4,3/7.6,4/8.6,5/6.4,6/3.4,7/1.4,8/0.6,9/0.35,10/0.3,11/0.5}
+        \fill[\ifnum\x>8 BaseDarkColor\else BaseColorB\fi] (0.8*\x,0) rectangle (0.8*\x+0.7,\h);
+      \draw[BaseDarkColor, line width=1pt, -{Latex[length=3mm]}] (0,0) -- (10.2,0);
+      \draw[BaseDarkColor, line width=1pt, -{Latex[length=3mm]}] (0,0) -- (0,9.6) node[left, font=\sffamily\normalsize] {patients};
+      \node[font=\sffamily\normalsize, anchor=north] at (1.0,-0.1) {guessing};
+      \node[font=\sffamily\normalsize, anchor=north] at (9.1,-0.1) {certain};
+      \node[font=\sffamily\normalsize, anchor=north] at (5.0,-0.7) {attack success per patient};
+      \draw[FAUBlue, line width=2.5pt] (3.6,0) -- (3.6,9.4) node[above, font=\sffamily\large\bfseries, text=FAUBlue] {average};
+      \node[font=\sffamily\large\bfseries, text=BaseDarkColor, align=center] at (8.4,3.4) {exposed\\patients};
+      \draw[-{Latex[length=3mm]}, BaseDarkColor, line width=1.2pt] (8.4,2.6) -- (8.4,1.0);
+      \node[font=\sffamily\small, text=BaseDarkColor] at (8.2,8.6) {schematic};
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \vspace{0.6em}
+    \begin{itemize}\itemsep=0.8em\large
+      \item Membership inference: was \emph{this} patient in the training data?
+      \item Aggregate attack success close to \textbf{random guessing} --
+            yet \textbf{near-perfect} for individual patients.
+      \item More model capacity, \textbf{more exposed patients}.
+      \item Under-represented groups (disease, race, insurance, sex, protocol) carry
+            \textbf{disproportionate risk}.
+    \end{itemize}
+    \vspace{0.6em}
+    {\small\color{BaseDarkColor} Knolle, Menten, Jungmann, Meissen, Glocker, Rueckert, Kaissis, \emph{Nature} 2026}
+  \end{column}
+\end{columns}
+\end{frame}
+
 \begin{frame}[t]{Agent4CT}{A little noise turns the ranking upside down}
 \vspace{-0.2em}
 \begin{columns}[T]
@@ -1009,534 +322,390 @@ Examples from the lab
 \vspace{0.1em}
 \end{frame}
 
-% --------------------------------------------------------------------------
-% Agent4CT -- division of labour.  Paper, Discussion ("scorecard") and Sec. 3.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Agent4CT}{Who did what?}
-\vspace{0.6em}
-\begin{center}
-\begin{tikzpicture}[font=\sffamily,
-    box/.style={rounded corners=6pt, very thick, inner sep=5mm,
-                text width=13.4cm, align=left, minimum height=8.4cm,
-                drop shadow={shadow xshift=0.7mm, shadow yshift=-0.7mm, opacity=0.35}},
-    ag/.style={box, draw=BaseColor, fill=BaseColorD},
-    hu/.style={box, draw=FAUBlue,   fill=FAUBlue!8}]
-  \node[ag, anchor=north] (a) at (-7.4,0) {%
-    {\LARGE\bfseries\color{BaseDarkColor} The agent\strut}\\[0.6em]
-    {\Large\begin{tabular}{@{}l@{}}
-      \textbullet\; Wrote every line of code.\\[0.6em]
-      \textbullet\; Paper to solver in under a day.\\[0.6em]
-      \textbullet\; Ran and logged every experiment.\\[0.6em]
-      \textbullet\; Misses obvious image artifacts.
-    \end{tabular}}};
-  \node[hu, anchor=north] (h) at ( 7.4,0) {%
-    {\LARGE\bfseries\color{FAUBlue} The human\strut}\\[0.6em]
-    {\Large\begin{tabular}{@{}l@{}}
-      \textbullet\; Fixed the metric and the budget.\\[0.6em]
-      \textbullet\; Supervised the CT geometry.\\[0.6em]
-      \textbullet\; Had the idea to recombine.\\[0.6em]
-      \textbullet\; Audited the results.
-    \end{tabular}}};
-\end{tikzpicture}\\[0.9em]
-{\Large\bfseries\color{FAUBlue} The agent does the labor. It invented no new method.}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% VesselROVER -- the idea: two axes of fusion (paper/main_extended.tex,
-% Fig. "framework", redrawn in template colours).
-% --------------------------------------------------------------------------
-\begin{frame}[t]{VesselROVER}{Every frame shows only a part of the coronary tree}
-\vspace{0.6em}
+% Field evidence.  Vrettos et al. arXiv:2610.30229 (preprint); Askari & Golnari arXiv:2611.31014
+% (preprint); Dar et al., Nat. Biomed. Eng. 2025 (title); abstracts read 2026-12-13.
+\begin{frame}[t]{The Average Hides the Patient}{Patient-level risk -- seen by others, too}
+\vspace{0.8em}
 \begin{columns}[T]
-  \begin{column}{0.56\textwidth}
-    \centering
-    \begin{tikzpicture}[font=\sffamily,
-        cell/.style={draw=FAUBlue, line width=1pt, rounded corners=5pt, text width=5.6cm,
-                     minimum height=2.9cm, align=center, font=\sffamily\large},
-        big/.style={-{Latex[length=4mm]}, line width=2.2pt, draw=FAUBlue}]
-      \node[cell, fill=white]     (a) at (0,0)      {one method,\\one frame};
-      \node[cell, fill=BaseColorC](b) at (6.6,0)    {\textbf{ROVER}\\one method,\\many frames};
-      \node[cell, fill=BaseColorC](c) at (0,-3.7)   {\textbf{STAPLE}\\many methods,\\one frame};
-      \node[cell, fill=FAUBlue, text=white] (d) at (6.6,-3.7) {\textbf{Both}\\one consensus\\centerline tree};
-      \draw[big] (-2.8,2.2) -- node[above=1mm, font=\sffamily\large\bfseries, text=FAUBlue] {fuse over time} (9.4,2.2);
-      \draw[big] (-3.6,1.4) -- (-3.6,-5.1);
-      \node[rotate=90, font=\sffamily\large\bfseries, text=FAUBlue] at (-4.4,-1.85) {fuse methods};
-    \end{tikzpicture}
+  \begin{column}{0.32\textwidth}
+    \begin{block}{The same patients}
+      \large 7,789 models, six clinical datasets, four modalities: training choices change \emph{how many} patients are exposed -- but the \textbf{same patients} stay most at risk, also for foundation models.
+    \end{block}
+    {\small\color{BaseDarkColor} Vrettos et al., arXiv:2610.30229 (preprint)}
   \end{column}
-  \begin{column}{0.42\textwidth}
-    \vspace{0.6em}
-    \begin{itemize}\itemsep=0.8em\large
-      \item Contrast agent fills only part of the vessels at any moment.
-      \item Heart beat and breathing move every vessel between frames.
-      \item Segmentation networks can fail on new clinical images.
-      \item \textbf{STAPLE} (2004) fuses raters in medical imaging.
-            \textbf{ROVER} (1997) fuses transcripts in speech recognition.
-    \end{itemize}
+  \begin{column}{0.32\textwidth}
+    \begin{block}{Linkage via released VLMs}
+      \large Matching chest X-rays to reports: Recall@1 at most \textbf{0.40\,\%} on average. For the most confident queries after filtering by sex, age and projection: \textbf{67.7\,\%} precision -- \textbf{99.1\,\%} with acquisition year.
+    \end{block}
+    {\small\color{BaseDarkColor} Tayebi Arasteh, Lotfinia, Nebelung, Truhn, arXiv:2606.02276}
+  \end{column}
+  \begin{column}{0.32\textwidth}
+    \begin{block}{Synthetic is not anonymous}
+      \large Unconditional latent diffusion models \textbf{memorise patient imaging data} -- across CT, MR and X-ray.
+    \end{block}
+    {\small\color{BaseDarkColor} Dar et al., \emph{Nat.\ Biomed.\ Eng.} 2025}
   \end{column}
 \end{columns}
 \vfill
 \begin{center}
-  {\large\bfseries\color{FAUBlue} An idea from speech recognition, applied to the cath lab.}
+  {\large\bfseries\color{FAUBlue} Screen patients before training -- not the cohort after it.}
 \end{center}
 \vspace{0.3em}
 \end{frame}
 
-% --------------------------------------------------------------------------
-% VesselROVER -- joint SPIE Medical Imaging 2027 paper with Shanghai Chest
-% Hospital (poster 14518-77).  Numbers from the abstract of
-% github.com/akmaier/VesselROVER, paper/main.tex; the figure is the paper's
-% Fig. (consensus overlay), released in that repository.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{VesselROVER}{Fusing over time completes the coronary tree}
-\vspace{0.6em}
-\begin{columns}[T]
-  \begin{column}{0.56\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{talk/vesselrover_overlay.png}\\[0.3em]
-    {\footnotesize Left: per-frame centerlines of one run, spread by cardiac motion.
-     Right: fused consensus centerline and branch points on a clinical frame.}
-  \end{column}
-  \begin{column}{0.42\textwidth}
-    \begin{itemize}\itemsep=0.5em
-      \item No single frame shows the complete coronary tree.
-      \item Fuse several segmenters (STAPLE) \emph{and} many frames
-            (ROVER, from speech recognition).
-      \item 13 patients, $\sim$300 clinical runs: centerline tree
-            \textbf{1.22$\times$} more complete, \textbf{6.7$\times$} more
-            distal branches.
-      \item Open source: {\small\ttfamily github.com/akmaier/VesselROVER}
-    \end{itemize}
-    \vspace{0.8em}
-    {\large\bfseries\color{FAUBlue} Joint work with Dr.~Wenzheng Han,\\ Shanghai Chest Hospital}
-  \end{column}
-\end{columns}
-\vfill
-\begin{center}\small\color{BaseDarkColor}
-  A.~K.~Maier, S.~Bayer, W.~Han, \emph{Combining rater fusion and time fusion for coronary
-  centerline extraction from single-plane angiography},\\ SPIE Medical Imaging 2027 (accepted).
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% VesselROVER -- what works and what does not.  Dice on the public DCA1 test
-% set, "all unseen" block of Table 1 (34 images); branch-point match 20 %,
-% no gain in 32 % of the runs: paper/main_extended.tex, Sec. 3.3 and 3.4.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{VesselROVER}{What works, and what does not yet}
-\vspace{0.6em}
-\begin{columns}[T]
-  \begin{column}{0.55\textwidth}
-    {\large\bfseries\color{FAUBlue} Public angiograms, unseen by every method}\\[0.6em]
-    \begin{tikzpicture}[font=\sffamily, x=12.5cm, y=1cm]
-      \foreach \y/\n/\v/\c in {0/{Frangi filter}/0.487/BaseColorB, -1.9/{DeepSA}/0.661/BaseColorB,
-                               -3.8/{Best single method}/0.706/BaseColor, -5.7/{\textbf{Fusion}}/0.697/FAUBlue} {
-        \fill[\c] (0,\y) rectangle (\v,\y-1.05);
-        \node[anchor=east, font=\sffamily\large, text width=4.2cm, align=right] at (-0.015,\y-0.525) {\n};
-        \node[anchor=west, font=\sffamily\large\bfseries] at (\v+0.008,\y-0.525) {\v};
-      }
-      \draw[thick, draw=BaseDarkColor] (0,0.25) -- (0,-7.0);
-    \end{tikzpicture}\\[0.2em]
-    {\small\color{BaseDarkColor} Dice, DCA1 test set, 34 images}
-  \end{column}
-  \begin{column}{0.43\textwidth}
-    \vspace{0.2em}
-    \begin{itemize}\itemsep=0.8em\large
-      \item Fusion comes within 0.01 of the best method,
-            \textbf{without knowing which one is best}.
-      \item A plain majority vote equals STAPLE (0.744 vs.\ 0.745).
-      \item \textbf{Open problem: cardiac motion.} Only one in five
-            branch points finds its match across frames.
-      \item In 32\,\% of the runs, fusion adds no vessel.
-    \end{itemize}
-  \end{column}
-\end{columns}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Vessels Across Modalities -- known operators for vessel segmentation
-% (submission to MIDL 2027).  18 labelled datasets, eight modality groups:
-% vessel_improve, paper/midl/sections/experiments.tex.  Thumbnails: CHASE_DB1,
-% RECOVERY-FA19, OCTA-500, CCM-Seg (CC BY 4.0), ARCADE (CC0).
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Vessels Across Modalities}{Can we train once and use it everywhere?}
-\vspace{0.2em}
-\begin{center}
-\begin{tikzpicture}[font=\sffamily, im/.style={inner sep=0pt, draw=BaseColor, line width=0.8pt}]
-  \foreach \i/\f/\n in {0/fundus/{Fundus}, 1/uwffa/{Fluorescein angiography}, 2/octa/{OCT angiography},
-                        3/cornea/{Corneal confocal}, 4/xray/{X-ray angiography}} {
-    \node[im] (m\i) at (6.1*\i,0) {\includegraphics[width=5.4cm]{talk/vessel_\f.png}};
-    \node[below=0.5mm of m\i, font=\sffamily\normalsize] {\n};
-  }
-\end{tikzpicture}\\[0.7em]
-\begin{tikzpicture}[font=\sffamily,
-    bx/.style={rounded corners=5pt, line width=1pt, minimum height=2.0cm, text width=9.4cm, align=center, font=\sffamily\large},
-    arr/.style={-{Latex[length=3.5mm]}, line width=1.8pt, draw=FAUBlue}]
-  \node[font=\sffamily\large] (x) {image};
-  \node[bx, draw=BaseDarkColor, fill=BaseColorD, right=10mm of x] (p) {\textbf{Preprocessing net}\\{\normalsize trainable: adapts the image}};
-  \node[bx, draw=FAUBlue, fill=FAUBlue!12, right=12mm of p] (f) {\textbf{Frangi vesselness filter}\\{\normalsize known operator: finds tubes}};
-  \node[font=\sffamily\large, right=10mm of f] (y) {vessels};
-  \draw[arr] (x) -- (p); \draw[arr] (p) -- (f); \draw[arr] (f) -- (y);
-\end{tikzpicture}
-\end{center}
-\vfill
-\begin{center}
-  {\large\textbf{18 labelled datasets} \,\textbullet\, eight modality groups \,\textbullet\, models applied unchanged, no retraining}\\[0.2em]
-  {\small\color{BaseDarkColor} Idea: Fu et al., \emph{Frangi-Net} (BVM 2018) and \emph{Modularization of Deep Networks} (BVM 2020)}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Transfer RECOVERY-FA19 -> CHASE_DB1.  Image: first test image of round 0
-% ("01L", fixed rule of scripts/qual_tiles.py), Dice U-Net 0.253, revised
-% Frangi-Net 0.688.  Bars: paper/midl/tables/transfer_recovery.tex, mean over
-% five rounds.  PRELIMINARY (2026-12-10).
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Vessels Across Modalities}{Trained on fluorescein angiography, tested on fundus}
-\vspace{0.2em}
-\begin{center}
-\begin{tikzpicture}[font=\sffamily, im/.style={inner sep=0pt, draw=BaseColor, line width=0.8pt}]
-  \foreach \i/\f in {0/input, 1/label, 2/unet, 3/modular}
-    \node[im] (m\i) at (7.5*\i,0) {\includegraphics[width=6.9cm]{talk/transfer_\f.png}};
-  \node[below=1mm of m0, font=\sffamily\large] {fundus image};
-  \node[below=1mm of m1, font=\sffamily\large] {reference};
-  \node[below=1mm of m2, font=\sffamily\large, text=BaseDarkColor] {\textbf{U-Net}: Dice 0.25};
-  \node[below=1mm of m3, font=\sffamily\large, text=FAUBlue] {\textbf{Known operator}: 0.69};
-\end{tikzpicture}\\[0.8em]
-\begin{tikzpicture}[font=\sffamily, x=13cm, y=1cm]
-  \foreach \y/\n/\v/\c in {0/{Frangi-Net, original}/0.31/BaseColorB, -1.2/{U-Net}/0.48/BaseColor,
-                           -2.4/{\textbf{Frangi-Net, revised}}/0.67/FAUBlue} {
-    \fill[\c] (0,\y) rectangle (\v,\y-0.72);
-    \node[anchor=east, font=\sffamily\large] at (-0.015,\y-0.36) {\n};
-    \node[anchor=west, font=\sffamily\large\bfseries] at (\v+0.008,\y-0.36) {\v};
-  }
-  \draw[thick, draw=BaseDarkColor] (0,0.15) -- (0,-3.27);
-  \node[anchor=west, font=\sffamily\normalsize, text=BaseDarkColor, align=left] at (0.86,-1.56)
-    {mean Dice, 28 images, five\\rounds; largest gain among\\the public test datasets};
-\end{tikzpicture}
-\end{center}
-\vspace*{-0.4em}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Summary over all targets: datasets significantly above / not different /
-% below U-Net, out of 17 (paired Wilcoxon, uncorrected, exploratory).
-% paper/midl/tables/counts.tex.
-% PRELIMINARY (2026-12-10).
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Vessels Across Modalities}{Does it always help? The training data decides}
-\vspace{0.4em}
-\begin{columns}[T]
-  \begin{column}{0.62\textwidth}
-    \begin{tikzpicture}[font=\sffamily, x=0.70cm, y=1cm]
-      \node[anchor=west, font=\sffamily\large\bfseries, text=FAUBlue] at (0,0.75) {Trained on fundus};
-      \node[anchor=west, font=\sffamily\large\bfseries, text=FAUBlue] at (0,-4.65) {Trained on fluorescein angiography};
-      \foreach \y/\n/\a/\b/\c in {0/{Original}/0/2/15, -1.25/{Revised}/2/2/13, -2.5/{Identity-free}/11/2/4,
-                                  -5.4/{Original}/1/0/16, -6.65/{Revised}/7/3/7, -7.9/{Identity-free}/7/5/5} {
-        \pgfmathtruncatemacro{\ab}{\a+\b}
-        \fill[FAUBlue]    (0,\y)    rectangle (\a,\y-0.92);
-        \fill[BaseColorC] (\a,\y)   rectangle (\ab,\y-0.92);
-        \fill[BaseColor]  (\ab,\y)  rectangle (17,\y-0.92);
-        \node[anchor=east, font=\sffamily\normalsize] at (-0.2,\y-0.46) {\n};
-        \ifnum\a>0 \node[text=white, font=\sffamily\normalsize\bfseries] at (0.5*\a,\y-0.46) {\a};\fi
-        \node[text=white, font=\sffamily\normalsize\bfseries] at (0.5*\ab+8.5,\y-0.46) {\c};
-      }
-    \end{tikzpicture}
-  \end{column}
-  \begin{column}{0.36\textwidth}
-    \vspace{0.2em}
-    \begin{tikzpicture}[font=\sffamily\large]
-      \node[anchor=west, font=\sffamily\large\bfseries] at (-0.35,0.9) {17 unseen datasets, vs.\ U-Net};
-      \foreach \y/\c/\t in {0/FAUBlue/{better}, -0.85/BaseColorC/{no clear difference}, -1.7/BaseColor/{worse}} {
-        \fill[\c] (-0.25,\y-0.25) rectangle (0.35,\y+0.25); \node[anchor=west] at (0.55,\y) {\t};
-      }
-    \end{tikzpicture}
-    \vspace{0.6em}
-    \begin{itemize}\itemsep=0.5em\large
-      \item Same known operator in all three variants.
-      \item \textbf{Identity-free}: larger net, no skip connection, different training.
-      \item From fundus: better on \textbf{11 of 17}.
-      \item From angiography: 7 of 17.
-    \end{itemize}
-  \end{column}
-\end{columns}
-\vfill
-\begin{center}
-  {\small\color{BaseDarkColor} Preliminary results, exploratory tests \,\textbullet\, submission to MIDL 2027,
-   with S.~Bhat, S.~Bayer, D.~Mosig et~al.}
-\end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Living PRISMA reviews, run by agents.  Numbers from
-% github.com/akmaier/ActiveMatterLivingReview, _data/prisma_counts.yml
-% (snapshot 2026-10-17), README.md (first cycle 11-17 Oct 2026) and
-% protocol/PROTOCOL.md (searches re-run monthly).  Writing time "about five
-% months" and "automatic monthly update": Andreas, 2026-10-28.
-% The PRISMA 2020 flow is redrawn here in TikZ.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Living PRISMA Reviews}{Systematic reviews at agent speed}
-\vspace{0.2em}
-\begin{columns}[T]
-  \begin{column}{0.60\textwidth}
-    \centering
-    {\sffamily\bfseries\Large\color{FAUBlue} PRISMA 2020 flow}\\[0.3em]
-    \begin{tikzpicture}[font=\sffamily\large, scale=0.92, every node/.style={transform shape},
-        st/.style={draw=FAUBlue, line width=1pt, rounded corners=4pt, fill=BaseColorC,
-                   minimum width=8.6cm, minimum height=1.35cm, align=center},
-        ex/.style={draw=BaseColor, rounded corners=4pt, fill=white, text=BaseDarkColor,
-                   minimum width=5.6cm, minimum height=1.05cm, align=center, font=\sffamily\normalsize},
-        arr/.style={-{Latex[length=2.6mm]}, very thick, draw=FAUBlue},
-        ph/.style={rotate=90, font=\sffamily\bfseries\small, text=FAUBlue}]
-      \node[st] (id) at (0, 0)    {\textbf{15\,034} records identified\\{\normalsize in 8 databases}};
-      \node[st] (sc) at (0,-2.5)  {\textbf{8\,699} records screened};
-      \node[st] (so) at (0,-4.8)  {\textbf{1\,276} reports sought};
-      \node[st] (as) at (0,-7.2)  {\textbf{976} full texts + \textbf{179} abstracts\\assessed};
-      \node[st, fill=FAUBlue, text=white] (in) at (0,-9.6) {\textbf{489} studies included};
-      \draw[arr] (id) -- (sc); \draw[arr] (sc) -- (so);
-      \draw[arr] (so) -- (as); \draw[arr] (as) -- (in);
-      \foreach \y/\t in {-1.2/{6\,335 duplicates removed}, -3.6/{7\,423 excluded},
-                         -6.0/{300 not retrieved}, -8.4/{662 excluded}} {
-        \node[ex, anchor=west] (x) at (5.0,\y) {\t};
-        \draw[-{Latex[length=2mm]}, thick, draw=BaseColor] (0,\y) -- (x.west);
-      }
-      \node[ph] at (-5.3,-0.6)  {Identification};
-      \node[ph] at (-5.3,-4.8)  {Screening};
-      \node[ph] at (-5.3,-9.0)  {Included};
-      \draw[FAUBlue!40, thick] (-4.95,0.9) -- (-4.95,-1.6) (-4.95,-1.9) -- (-4.95,-8.1) (-4.95,-8.4) -- (-4.95,-9.9);
-    \end{tikzpicture}
-  \end{column}
-  \begin{column}{0.38\textwidth}
-    \vspace{0.4em}
-    {\large Writing time}\\[0.2em]
-    {\fontsize{30}{32}\selectfont\bfseries\color{BaseColor} $\sim$5 months}
-    {\fontsize{30}{32}\selectfont\bfseries\color{FAUBlue}\,$\rightarrow$ 7 days}\\[1.0em]
-    \begin{itemize}\itemsep=0.6em\large
-      \item \textbf{PRISMA 2020} end to end: search, screening, extraction by a
-            three-LLM panel; authors validate.
-      \item \textbf{Automatic monthly update}: a \emph{living} review.
-      \item First use case: \textbf{robotic active matter}.
-    \end{itemize}
-    \vspace{0.8em}
-    {\small\ttfamily akmaier.github.io/ActiveMatterLivingReview}
-  \end{column}
-\end{columns}
-\vfill
-\begin{center}
-  {\large\itshape\color{FAUBlue} Thanks to Siming Bayer for the idea!}
-\end{center}
-\vspace{0.1em}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Section divider
-% --------------------------------------------------------------------------
-\begin{frame}[t,title]{-}
-What does it mean for science?
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Publishing, disrupted -- agentic Overleaf -> FAU University Press workflow
-% built for BAIOSPHERE MEDICAL 2026 (layout of bvb-verbundkonferenz-2026).
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Publishing, Disrupted}{Open Access for the price of a pizza party}
-\vspace{0.5em}
-\begin{center}
-\begin{tikzpicture}[font=\sffamily,
-    box/.style={rounded corners=6pt, very thick, inner sep=5mm,
-                text width=8.6cm, align=center,
-                drop shadow={shadow xshift=0.7mm, shadow yshift=-0.7mm,
-                             opacity=0.35}},
-    old/.style={box, draw=BaseColor,  fill=BaseColorD},
-    new/.style={box, draw=FAUBlue,    fill=FAUBlue!8},
-    arr/.style={-{Latex[length=5mm]}, line width=2.5pt, draw=FAUBlue}]
-  \node[old]                   (a) {{\LARGE\bfseries Springer\\ Open Access\par}\vspace{0.5em}
-                                   {\fontsize{40}{48}\selectfont\bfseries\color{BaseDarkColor} 10,000 EUR\par}\vspace{0.2em}
-                                   {\large Open Access fee\par}};
-  \node[right=95mm of a, new] (b) {{\LARGE\bfseries FAU\\ University Press\par}\vspace{0.5em}
-                                   {\fontsize{40}{48}\selectfont\bfseries\color{FAUBlue} 150 EUR\par}\vspace{0.2em}
-                                   {\large Open Access fee\par}};
-  \draw[arr] (a.east) -- node[above=2mm, font=\LARGE\bfseries, text=FAUBlue]
-        {$\approx$\,66$\times$ cheaper} (b.west);
-\end{tikzpicture}
-\end{center}
+% Glocker et al., Radiol. AI 2023; Yang et al., Sci. Adv. 2025; Bean et al., Nat. Med. 2026;
+% Alber et al., Nat. Med. 2025; Hager et al., Nat. Med. 2024.
+\begin{frame}[t]{Benchmarks Are Not Deployment}{What a leaderboard does not show}
 \vspace{0.8em}
-\begin{itemize}\itemsep=0.4em\Large
-  \item \textbf{106} submissions \,\textrightarrow\, \textbf{93} accepted
-        \,\textrightarrow\, one Open Access volume.
-  \item Idea to printed book: \textbf{three months}, including
-        \textbf{peer review}.
-\end{itemize}
+\begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    {\Large\bfseries\color{FAUBlue} Subgroups}\\[0.4em]
+    \begin{itemize}\itemsep=0.5em\large
+      \item Chest X-ray foundation model: \textbf{10 of 12} sex/race comparisons show biased features (baseline: 4).
+            {\small\color{BaseDarkColor} Glocker et al., \emph{Radiol.\ AI} 2023}
+      \item Vision-language foundation models \textbf{underdiagnose} marginalised and intersectional groups more than radiologists.
+            {\small\color{BaseDarkColor} Yang et al., \emph{Sci.\ Adv.} 2025}
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\Large\bfseries\color{FAUBlue} Real use}\\[0.4em]
+    \begin{itemize}\itemsep=0.5em\large
+      \item LLMs alone: \textbf{94.9\,\%} correct conditions. People using them: \textbf{$<$34.5\,\%} -- no better than controls.
+            {\small\color{BaseDarkColor} Bean et al., \emph{Nat.\ Med.} 2026}
+      \item Poisoning \textbf{0.001\,\%} of training tokens: harmful models that still pass medical benchmarks.
+            {\small\color{BaseDarkColor} Alber et al., \emph{Nat.\ Med.} 2025}
+      \item Exam-level LLMs fail on 2,400 real MIMIC cases.
+            {\small\color{BaseDarkColor} Hager et al., \emph{Nat.\ Med.} 2024}
+    \end{itemize}
+  \end{column}
+\end{columns}
+\end{frame}
+
+
+% ==========================================================================
+% Section 3 - engineering trust
+% ==========================================================================
+\begin{frame}[t,title]{-}
+Trust can be engineered -- and measured
+\end{frame}
+
+\begin{frame}[t]{Engineering Trust}{Four levers -- each with a measured price}
+\vspace{0.6em}
+\begin{center}
+\begin{tikzpicture}[font=\sffamily,
+    hd/.style={fill=FAUBlue, text=white, font=\sffamily\large\bfseries, minimum height=1.3cm, text width=5.9cm, align=center},
+    c1/.style={fill=BaseColorC, text width=5.9cm, minimum height=2.5cm, align=center, font=\sffamily\large},
+    c2/.style={fill=BaseColorD, text width=5.9cm, minimum height=2.5cm, align=center, font=\sffamily\large},
+    rh/.style={text width=5.0cm, align=right, font=\sffamily\large\bfseries, text=FAUBlue}]
+  \foreach \x/\t in {0/{Anonymisation}, 6.3/{Synthetic data}, 12.6/{Differential privacy}, 18.9/{Federated learning}}
+    \node[hd] at (\x,0) {\t};
+  \node[rh] at (-5.6,-2.0) {protects};
+  \node[rh] at (-5.6,-4.6) {measured price};
+  \node[c1] at (0,-2.0)    {identity in the\\ shared image or voice};
+  \node[c1] at (6.3,-2.0)  {no real patient\\ in the shared data};
+  \node[c1] at (12.6,-2.0) {individuals in the\\ trained model};
+  \node[c1] at (18.9,-2.0) {raw data never\\ leaves the site};
+  \node[c2] at (0,-4.6)    {small utility loss,\\ disorder-specific};
+  \node[c2] at (6.3,-4.6)  {3.5\,\% AUC gap;\\ diversity gap};
+  \node[c2] at (12.6,-4.6) {fine at $\varepsilon\approx10$,\\ costly at $\varepsilon\approx1$};
+  \node[c2] at (18.9,-4.6) {governance and consent\\ still open};
+\end{tikzpicture}\\[1.0em]
+{\Large\bfseries\color{FAUBlue} Privacy, utility and fairness -- measured together, not assumed.}
+\end{center}
+\end{frame}
+
+% Packhäuser et al., arXiv:2209.11531 (PriCheXy-Net); ISBI 2023 doi:10.1109/isbi53787.2023.10230346
+\begin{frame}[t]{Engineering Trust}{Anonymise the image itself -- or replace it}
+\vspace{0.6em}
+\begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{PriCheXy-Net: targeted anonymisation}
+      \begin{itemize}\itemsep=0.4em\large
+        \item Learns a deformation field that removes the identity signal.
+        \item Re-identification AUC \textbf{81.8\,\% $\rightarrow$ 57.7\,\%}.
+        \item Little effect on abnormality classification.
+      \end{itemize}
+    \end{block}
+    {\small\color{BaseDarkColor} Packhäuser et al., MICCAI 2023}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Anonymous synthetic chest X-rays}
+      \begin{itemize}\itemsep=0.4em\large
+        \item Latent diffusion model with \textbf{privacy-enhancing sampling}.
+        \item Synthetic images as the \emph{only} training data.
+        \item Only \textbf{3.5\,\%} AUC below a classifier trained on real data.
+      \end{itemize}
+    \end{block}
+    {\small\color{BaseDarkColor} Packhäuser et al., IEEE ISBI 2023}
+  \end{column}
+\end{columns}
 \vfill
 \begin{center}
-  \includegraphics[height=2.6cm,keepaspectratio]{baiomed_logo.jpg}
+  {\large\bfseries\color{FAUBlue} Both are measured with the same re-identification model that found the leak.}
 \end{center}
-\vspace{0.2em}
+\vspace{0.3em}
 \end{frame}
 
-% --------------------------------------------------------------------------
-% Flash callout: what an LLM coding agent can build now, in wall-clock.
-% Four data points -- 3 h paper-reproduction + new paper, 1 d paper without
-% code, 3 d study-program scraper + RAG chatbot, 1 w ATARI emulator.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Speed of Agentic AI}{Wall-clock from idea to working artefact}
-\vspace{0.4em}
+% Tayebi Arasteh et al., Communications Medicine 2024 (anonymisation) and DP speech study (abstracts)
+\begin{frame}[t]{Engineering Trust}{Pathological speech: privacy, utility and fairness at once}
+\vspace{0.6em}
+\begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Speaker anonymisation}
+      \begin{itemize}\itemsep=0.4em\large
+        \item More than \textbf{2,700} speakers, several German institutions.
+        \item Equal error rate up to \textbf{+1,933\,\%}: much harder to re-identify.
+        \item Small overall utility loss -- but it \textbf{depends on the disorder}.
+      \end{itemize}
+    \end{block}
+    {\small\color{BaseDarkColor} Tayebi Arasteh et al., \emph{Communications Medicine} 2024}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Differential privacy}
+      \begin{itemize}\itemsep=0.4em\large
+        \item \textbf{2,839} participants, 200 hours of speech.
+        \item At most \textbf{3.85\,\%} accuracy loss at high privacy.
+        \item Non-private models leak speech via gradient inversion.
+        \item Little gender bias -- but \textbf{age} gaps need attention.
+      \end{itemize}
+    \end{block}
+    {\small\color{BaseDarkColor} Tayebi Arasteh et al., \emph{npj Artif.\ Intell.} 2025}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% Ranjbar-Mohammadi, ..., Maier, Tayebi Arasteh, npj Digit Med 2026; Ziller et al. NMI 2024;
+% Tayebi Arasteh et al. Interspeech 2023 (FL); Bak et al. NMI 2024
+\begin{frame}[t]{Engineering Trust}{Differential privacy and federated learning: read the numbers}
+\vspace{0.6em}
+\begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Differential privacy -- 74 studies}
+      \begin{itemize}\itemsep=0.4em\large
+        \item Clinically acceptable at $\varepsilon\approx10$; substantial loss at $\varepsilon\approx1$.
+        \item Few studies check fairness -- several find DP \textbf{widens} subgroup gaps.
+        \item Large budgets can already stop reconstruction attacks (Ziller et al.).
+      \item Chest X-ray pretraining: \textbf{+15.3\,\%} AUROC at the strictest budget, best in the worst subgroup.
+      \end{itemize}
+    \end{block}
+    {\small\color{BaseDarkColor} Ranjbar-Mohammadi, \dots, Tayebi Arasteh, \emph{npj Digit.\ Med.} 2026 \,\textbullet\, Ziller et al., \emph{Nat.\ Mach.\ Intell.} 2024 \,\textbullet\, Tayebi Arasteh et al., arXiv:2601.19618}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Federated learning}
+      \begin{itemize}\itemsep=0.4em\large
+        \item Parkinson's detection from speech: German, Spanish, Czech, three institutions.
+        \item Beats every local model, close to pooled training -- \textbf{no data sharing}.
+        \item But federation alone does not settle consent, governance or benefit sharing.
+      \end{itemize}
+    \end{block}
+    {\small\color{BaseDarkColor} Tayebi Arasteh et al., Interspeech 2023 \,\textbullet\, Bak et al., \emph{Nat.\ Mach.\ Intell.} 2024}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==========================================================================
+% Section 4 - generative and multimodal
+% ==========================================================================
+\begin{frame}[t,title]{-}
+Generative and multimodal models: evaluate the task
+\end{frame}
+
+% Kainz lab.  Dombrowski & Kainz, MELBA 2026 / arXiv:2609.26623 (CC BY 4.0, figure cropped);
+% TraceDiffusion arXiv:2611.35844; Image Retrieval Score, CVPR 2025 (arXiv:2411.16171).
+\begin{frame}[t]{Generative Models}{Memorise, forget -- or generalise?}
+\vspace{-0.2em}
+\begin{center}
+  \includegraphics[width=0.56\textwidth]{talk/kainz_saf_audit.png}\\[-0.2em]
+  {\tiny\color{BaseDarkColor} Figure: Dombrowski \& Kainz, arXiv:2609.26623, CC BY 4.0 (cropped)}
+\end{center}
+\vspace{-0.2em}
+\begin{columns}[T]
+  \begin{column}{0.32\textwidth}
+    {\large\bfseries\color{FAUBlue} Privacy vs.\ fairness}\\[0.2em]
+    {\normalsize Inject a rare synthetic fingerprint: diffusion models \textbf{forget it or copy the whole image} -- they do not generalise it.}
+  \end{column}
+  \begin{column}{0.32\textwidth}
+    {\large\bfseries\color{FAUBlue} Audit per sample}\\[0.2em]
+    {\normalsize TraceDiffusion certifies each image: MIMIC-CXR source-patient matches \textbf{95.0\,\% $\rightarrow$ 0.1\,\%}.}
+  \end{column}
+  \begin{column}{0.32\textwidth}
+    {\large\bfseries\color{FAUBlue} Diversity}\\[0.2em]
+    {\normalsize No state-of-the-art diffusion model covers more than \textbf{77\,\%} of its training data's diversity -- missed by common metrics.}
+  \end{column}
+\end{columns}
+\vspace{0.3em}
+\begin{center}
+  {\scriptsize\color{BaseDarkColor} Dombrowski \& Kainz, MELBA 2026 \,\textbullet\, Dombrowski et al., arXiv:2611.35844 \,\textbullet\, Dombrowski et al., CVPR 2025}
+\end{center}
+\end{frame}
+
+% NOVA: NeurIPS 2025 D&B, arXiv:2505.14064; LoRA FMs: arXiv:2610.28255; Taxonomy errors: ISBI 2026
+\begin{frame}[t]{Benchmarks}{Closed test sets hide the rare patient}
+\vspace{0.8em}
+\begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{NOVA -- rare findings in brain MRI}
+      \begin{itemize}\itemsep=0.4em\large
+        \item Evaluation-only: $\sim$\textbf{900} scans, \textbf{281} rare pathologies, expert boxes.
+        \item Few common outlier types ``silently collapse'' evaluation to a closed-set problem.
+        \item GPT-4o, Gemini 2.0, Qwen2.5-VL: \textbf{substantial drops} in localisation, captioning and reasoning.
+      \end{itemize}
+    \end{block}
+    {\small\color{BaseDarkColor} Bercea, \dots, Kainz, Schnabel, Wiestler, NeurIPS 2025}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Equal score, different model}
+      \begin{itemize}\itemsep=0.4em\large
+        \item Four foundation models, LoRA-adapted: Dice \textbf{78--81\,\%} each -- through very different internals.
+        \item Same adaptation \emph{helps} Alzheimer's classification for one backbone, \emph{hurts} three.
+        \item Flat metrics cannot tell minor from catastrophic errors.
+      \end{itemize}
+    \end{block}
+    {\small\color{BaseDarkColor} Diana-Albelda, \dots, Kainz, arXiv:2610.28255 \,\textbullet\, Schaper, \dots, Kainz, ISBI 2026}
+  \end{column}
+\end{columns}
+\end{frame}
+
+
+% Buess et al. ICASSP 2026; Madhipati et al. arXiv:2507.19398; Wind et al. npj Digit Med 2025
+\begin{frame}[t]{Multimodal Models}{General capability is not task performance}
+\vspace{0.6em}
 \begin{center}
 \begin{tikzpicture}[font=\sffamily,
-    row/.style={inner sep=2.5mm},
-    time/.style={text=FAUBlue, font=\fontsize{30}{30}\selectfont\bfseries},
-    label/.style={font=\large},
-    src/.style={text=BaseDarkColor, font=\small\ttfamily}]
-  % time         |  what was built                              |  reference
-  \node[row, time, anchor=east] (t1) at (0, 3.0) {3\,h};
-  \node[row, label, anchor=west] at (0.6, 3.0)
-    {Reproduce a paper + code, find new insights, draft a follow-up paper.};
-  \node[src, anchor=west] at (0.6, 2.4)
-    {arxiv.org/abs/2605.02620};
-  %
-  \node[row, time, anchor=east] (t2) at (0, 1.0) {1\,d};
-  \node[row, label, anchor=west] at (0.6, 1.0)
-    {Reproduce a paper \emph{without} its code or data.};
-  \node[src, anchor=west] at (0.6, 0.4)
-    {arxiv.org/abs/2605.12772};
-  %
-  \node[row, time, anchor=east] (t3) at (0,-1.0) {3\,d};
-  \node[row, label, anchor=west] at (0.6,-1.0)
-    {Scrape 200 study programs + ship a RAG chatbot.};
-  \node[src, anchor=west] at (0.6,-1.6)
-    {github.com/akmaier/IfCampoKnew};
-  %
-  \node[row, time, anchor=east] (t4) at (0,-3.0) {1\,w};
-  \node[row, label, anchor=west] at (0.6,-3.0)
-    {Reimplement an entire ATARI VCS emulator
-     -- bit-exact, 16\,k lines of code.};
-  \node[src, anchor=west] at (0.6,-3.6)
-    {github.com/akmaier/UnderstandingVCS};
+    col/.style={draw=FAUBlue, line width=1pt, rounded corners=6pt, fill=BaseColorD, text width=9.0cm,
+                minimum height=9.6cm, align=left, inner sep=4mm, anchor=north}]
+  \node[col] at (0,0) {{\Large\bfseries\color{FAUBlue} SpeechCT-CLIP}\\[0.5em]
+    {\large Radiology is dictated -- but models read text.\\[0.5em]
+     Speech + 3-D CT in one space via distillation from text CLIP.\\[0.6em]}
+    \bignum{0.62 $\rightarrow$ 0.71}\\{\large zero-shot F1, 88\,\% of the gap closed}};
+  \node[col] at (10.0,0) {{\Large\bfseries\color{FAUBlue} CXR-CML}\\[0.5em]
+    {\large CLIP works on frequent findings -- and fails on the long tail.\\[0.5em]
+     Class weighting aligned with the latent space.\\[0.6em]}
+    \bignum{+7}\\{\large points zero-shot AUC, 40 classes, MIMIC-CXR}};
+  \node[col] at (20.0,0) {{\Large\bfseries\color{FAUBlue} Retrieval and Reasoning}\\[0.5em]
+    {\large 25 LLMs, 0.5\,B to 670\,B parameters, 104 expert and 65 board questions.\\[0.6em]}
+    \bignum{75 vs.\ 67\,\%}\\{\large accuracy vs.\ zero-shot\\ (69\,\% conventional RAG); fewer hallucinations}};
 \end{tikzpicture}
 \end{center}
-\end{frame}
-
-% --------------------------------------------------------------------------
-% Science at agent speed -- opportunities vs. risks.  The two risk items
-% with arXiv numbers are the papers already cited on the Speed slide.
-% --------------------------------------------------------------------------
-\begin{frame}[t]{Science at Agent Speed}{Opportunities and risks}
-\vspace{0.6em}
+\vfill
 \begin{center}
-\begin{tikzpicture}[font=\sffamily,
-    box/.style={rounded corners=6pt, thick, inner sep=5mm,
-                text width=13.4cm, align=left, minimum height=8.4cm,
-                drop shadow={shadow xshift=0.7mm, shadow yshift=-0.7mm,
-                             opacity=0.35}},
-    pro/.style={box, draw=FAUBlue,   fill=FAUBlue!8},
-    con/.style={box, draw=BaseColor, fill=BaseColorD}]
-  \node[pro, anchor=north] (p) at (-7.4,0) {%
-    {\LARGE\bfseries\color{FAUBlue} Opportunities}\\[0.6em]
-    {\Large\begin{tabular}{@{}l@{}}
-      \textbullet\; Months of work in hours.\\[0.6em]
-      \textbullet\; Reproduce papers without code.\\[0.6em]
-      \textbullet\; Open Access for 150 EUR.\\[0.6em]
-      \textbullet\; Coding for every discipline.
-    \end{tabular}}};
-  \node[con, anchor=north] (c) at ( 7.4,0) {%
-    {\LARGE\bfseries\color{BaseDarkColor} Risks}\\[0.6em]
-    {\Large\begin{tabular}{@{}l@{}}
-      \textbullet\; Plausible is not correct.\\[0.6em]
-      \textbullet\; Hallucinated references.\\[0.6em]
-      \textbullet\; AI-text detectors beaten in 3\,h.\\[0.6em]
-      \textbullet\; Sponsored bias in 12 LLMs.
-    \end{tabular}}};
-\end{tikzpicture}\\[0.6em]
-{\small\color{BaseDarkColor} Maier et al., arXiv:2605.02620 (style detector)
- \,\textbullet\, Maier et al., arXiv:2605.12772 (sponsored recommendations)}
+  {\small\color{BaseDarkColor} Buess et al., ICASSP 2026 \,\textbullet\, Madhipati, Bhat, Buess, Maier, arXiv:2507.19398 \,\textbullet\,
+   Wind, \dots, Tayebi Arasteh, \emph{npj Digit.\ Med.} 2025}
 \end{center}
 \end{frame}
 
-% --------------------------------------------------------------------------
-% Closing advice for the doctoral audience (5x5 style).
-% --------------------------------------------------------------------------
-\begin{frame}[t]{What This Means for Your Research}{Five rules for working with agents}
+% ==========================================================================
+% Section 5 - openness
+% ==========================================================================
+\begin{frame}[t,title]{-}
+Openness creates an obligation to audit
+\end{frame}
+
+% ai-bay.eu (Bayerische KI-Basismodell-Initiative); FAU/TUM/LMU role in AM's own words
+\begin{frame}[t]{Open Foundation Models}{You can only audit what you can inspect}
 \vspace{0.6em}
+\begin{columns}[T]
+  \begin{column}{0.52\textwidth}
+    {\Large\bfseries\color{FAUBlue} Bavarian AI Foundation Model Initiative}\\[0.6em]
+    \begin{itemize}\itemsep=0.5em\large
+      \item \textbf{Open}, multimodal foundation models for science and society.
+      \item Health is one of two focus areas; FAU, TUM and LMU are jointly
+            responsible for the medical model.
+      \item The privacy audit on the previous slides comes from our partner TUM.
+    \end{itemize}
+    \vspace{0.4em}
+    {\small\ttfamily www.ai-bay.eu}
+  \end{column}
+  \begin{column}{0.46\textwidth}
+    \begin{tikzpicture}[font=\sffamily,
+        tile/.style={draw=FAUBlue, line width=1pt, rounded corners=6pt, fill=BaseColorD,
+                     text width=12.0cm, inner sep=3mm, align=left}]
+      \node[tile] (a) at (0,0) {\bignum{54.5\,M EUR}\hspace{0.4em}{\large in AI processors}};
+      \node[tile, below=4mm of a] (b) {\bignum{48}\hspace{0.5em}{\large researchers}};
+      \node[tile, below=4mm of b] (c) {\bignum{11}\hspace{0.5em}{\large Bavarian universities}};
+      \node[tile, below=4mm of c] (d) {\bignum{28}\hspace{0.5em}{\large early-career positions}};
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\vfill
+\begin{center}
+  {\large\bfseries\color{FAUBlue} Openness does not establish safety -- it makes independent measurement possible.}
+\end{center}
+\vspace{0.3em}
+\end{frame}
+
+\begin{frame}[t]{Before Deployment}{Four questions to ask of every medical foundation model}
+\vspace{0.1em}
 \begin{center}
 \begin{tikzpicture}[font=\sffamily,
-    num/.style={circle, fill=FAUBlue, text=white, minimum size=1.5cm,
-                font=\LARGE\bfseries, inner sep=0pt},
-    txt/.style={anchor=west, font=\LARGE,
-                text height=2.2ex, text depth=0.6ex}]
-  \foreach \i/\t in {1/{Be the verifier, not the typist.},
-                     2/{Reproduce before you build.},
-                     3/{Keep a git-backed lab journal.},
-                     4/{Write quality gates, not just prompts.},
-                     5/{Disclose AI use -- own the final word.}} {
-    \node[num] (n\i) at (0, -2.0*\i) {\i};
-    \node[txt] at (1.2, -2.0*\i) {\t};
+    num/.style={circle, fill=FAUBlue, text=white, minimum size=1.5cm, font=\LARGE\bfseries, inner sep=0pt},
+    txt/.style={anchor=west, font=\LARGE, text height=2.2ex, text depth=0.6ex},
+    sub/.style={anchor=west, font=\large, text=BaseDarkColor}]
+  \foreach \i/\t/\s in {1/{What does the representation retain?}/{identity, shortcuts, memorised patients},
+                        2/{Who carries the risk?}/{the distribution over patients and subgroups, not the mean},
+                        3/{Where will it operate?}/{the clinical operating point, the real population, the workflow},
+                        4/{Which trade-off was actually measured?}/{privacy, utility and fairness -- with numbers}} {
+    \node[num] (n\i) at (0, -2.15*\i) {\i};
+    \node[txt] at (1.2, -2.15*\i+0.3) {\t};
+    \node[sub] at (1.2, -2.15*\i-0.45) {\s};
   }
-\end{tikzpicture}
+\end{tikzpicture}\\[0.6em]
+{\LARGE\bfseries\color{FAUBlue} A medical foundation model is a clinical instrument:\\ trust is measured, not declared.}
 \end{center}
 \end{frame}
-
-% --------------------------------------------------------------------------
-
-% References
-% --------------------------------------------------------------------------
-\begin{frame}[t]{References}
-\vspace*{-0.8em}
-\tiny
-\linespread{0.86}\selectfont
-\begin{itemize}\itemsep=-0.1em
-  \item V.~Mnih et~al.,
-        \emph{Playing Atari with Deep Reinforcement Learning},
-        arXiv:1312.5602, 2013.
-  \item D.~Silver et al.,
-        \emph{Mastering the game of Go with deep neural networks and tree search},
-        \emph{Nature}, 529:484--489, 2016.
-  \item \textbf{A.~Maier} et~al.,
-        \emph{Learning with Known Operators Reduces Maximum Error Bounds},
-        \emph{Nat.\ Mach.\ Intell.}, 1:373--380, 2019.
-  \item M.~Zaiss, \dots, \textbf{A.~Maier},
-        \emph{Exploring GPT-4 as MR sequence and reconstruction programming
-        assistant: GPT4MR}, 2024.
-  \item M.~Zaiss, \dots, \textbf{A.~Maier},
-        \emph{Agentic MR sequence development: leveraging LLMs with MR skills
-        for automatic physics-informed sequence development},
-        arXiv:2604.13282, 2026 (Agent4MR).
-  \item Software: \url{https://github.com/akmaier} \,\textbullet\, Deutscher Zukunftspreis:
-        \url{https://www.deutscher-zukunftspreis.de}
-  \item \textbf{A.~Maier}, S.~Bayer and P.~Krauss,
-        \emph{A Differentiable Atari VCS: A Complex, Fully Known Ground Truth for
-        Explainable AI}, arXiv:2606.22447, 2026.
-  \item \textbf{A.~Maier}, M.~Hasan, P.~Conrad and P.~A.~P\'erez-Toro,
-        \emph{A Deep Risk Estimator for Known Operator Learning}, arXiv:2605.08517, 2026.
-  \item \textbf{A.~Maier}, L.~Kachelrie\ss, S.~Bayer, Y.~Huang, Y.~Xia, A.~Simpson and M.~Zaiss,
-        \emph{Agentic Autoresearch for CT Reconstruction}, manuscript, 2026:
-        \url{https://github.com/akmaier/Agent4CT}
-  \item \textbf{A.~Maier}, M.~Zaiss and S.~Bayer,
-        \emph{Beating the Style Detector: Three Hours of Agentic
-        Research on the AI-Text Arms Race},
-        arXiv:2605.02620, 2026.
-  \item \textbf{A.~Maier}, J.~Sopa, G.~G.~Sahin, P.~Perez-Toro and
-        S.~Bayer,
-        \emph{Just Ask for a Table: A Thirty-Token User Prompt
-        Defeats Sponsored Recommendations in Twelve LLMs},
-        arXiv:2605.12772, 2026.
-  \item \textbf{A.~K.~Maier}, S.~Bayer and W.~Han,
-        \emph{Combining rater fusion and time fusion for coronary centerline
-        extraction from single-plane angiography}, SPIE Medical Imaging 2027 (accepted);
-        code: \url{https://github.com/akmaier/VesselROVER}
-  \item W.~Fu, L.~Husvogt, S.~Ploner, J.~G.~Fujimoto and \textbf{A.~Maier},
-        \emph{Modularization of Deep Networks Allows Cross-Modality Reuse: Lesson Learnt},
-        BVM Workshop, pp.~274--279, Springer, 2020.
-  \item Vessel images: CHASE\_DB1, RECOVERY-FA19, OCTA-500, CCM-Seg (CC BY 4.0), ARCADE (CC0); see README.
-  \item \textbf{A.~Maier}, S.~Bayer et~al.,
-        \emph{A Living Systematic Review of Robotic Active Matter}:
-        \url{https://akmaier.github.io/ActiveMatterLivingReview}
+\begin{frame}[t]{References (1/3)}{Our work}
+\vspace*{-0.6em}
+\scriptsize
+\linespread{0.88}\selectfont
+\begin{itemize}\itemsep=0em
+  \item K.~Packhäuser, S.~Gündel, N.~Münster, C.~Syben, V.~Christlein, \textbf{A.~Maier}, \emph{Deep learning-based patient re-identification is able to exploit the biometric nature of medical chest X-ray data}, Sci.\ Rep.\ 12:14851, 2022.
+  \item K.~Packhäuser, S.~Gündel, F.~Thamm, F.~Denzinger, \textbf{A.~Maier}, \emph{Deep Learning-based Anonymization of Chest Radiographs: A Utility-Preserving Measure for Patient Privacy}, MICCAI 2023, LNCS.
+  \item K.~Packhäuser, L.~Folle, F.~Thamm, \textbf{A.~Maier}, \emph{Generation of Anonymous Chest Radiographs Using Latent Diffusion Models for Training Thoracic Abnormality Classification Systems}, IEEE ISBI 2023.
+  \item S.~Bhat, \dots, K.~Packhäuser, \dots, \textbf{A.~Maier}, \emph{AUCReshaping: improved sensitivity at high-specificity}, Sci.\ Rep.\ 2023.
+  \item E.~Gäbler, \dots, K.~Packhäuser, \textbf{A.~Maier}, \dots, \emph{Fetal Re-Identification in Multiple Pregnancy Ultrasound Images Using Deep Learning}, IEEE EMBC 2023.
+  \item S.~Tayebi Arasteh, T.~Weise, M.~Schuster, E.~Nöth, \textbf{A.~Maier}, S.~H.~Yang, \emph{The effect of speech pathology on automatic speaker verification: a large-scale study}, Sci.\ Rep.\ 2023.
+  \item S.~Tayebi Arasteh, \dots, K.~Packhäuser, \dots, \textbf{A.~Maier}, S.~H.~Yang, \emph{Addressing challenges in speaker anonymization to maintain utility while ensuring privacy of pathological speech}, Commun.\ Med.\ 2024.
+  \item S.~Tayebi Arasteh, \dots, \textbf{A.~Maier}, S.~H.~Yang, \emph{Differential privacy enables fair and accurate AI-based analysis of speech disorders while protecting patient data}, npj Artif.\ Intell.\ 2025.
+  \item M.~Ranjbar-Mohammadi, \dots, \textbf{A.~Maier}, S.~Tayebi Arasteh, \emph{Differential privacy for medical deep learning: methods, tradeoffs, and deployment implications}, npj Digit.\ Med.\ 2026.
+  \item S.~Tayebi Arasteh, \dots, \textbf{A.~Maier}, \dots, \emph{Federated Learning for Secure Development of AI Models for Parkinson's Disease Detection Using Speech from Different Languages}, Interspeech 2023.
 \end{itemize}
 \end{frame}
 
-% --------------------------------------------------------------------------
-% --------------------------------------------------------------------------
-% Closing slide - Thank you + QR codes: this branch, Agent M
-% --------------------------------------------------------------------------
+\begin{frame}[t]{References (2/3)}{Our work and collaborators}
+\vspace*{-0.4em}
+\scriptsize
+\linespread{0.88}\selectfont
+\begin{itemize}\itemsep=0.1em
+  \item M.~Lotfinia, D.~Truhn, \textbf{A.~Maier}, S.~Tayebi Arasteh, \emph{Race and gender differences in medical imaging models arise at the shared decision threshold}, arXiv:2608.25981.
+  \item S.~Tayebi Arasteh, M.~Lotfinia, S.~Nebelung, D.~Truhn, \emph{Selective Linkage Precision for Released Medical Vision-Language Models}, arXiv:2606.02276.
+  \item S.~Tayebi Arasteh et~al., \emph{The pretraining domain outweighs the training objective in setting the privacy-utility trade-off of differentially private medical image analysis}, arXiv:2601.19618.
+  \item L.~Buess, \dots, \textbf{A.~Maier}, T.~Arias-Vergara, \emph{SpeechCT-CLIP}, ICASSP 2026 \,\textbullet\, R.~Madhipati, S.~Bhat, L.~Buess, \textbf{A.~Maier}, \emph{CXR-CML}, arXiv:2507.19398.
+  \item S.~Wind, \dots, S.~Tayebi Arasteh, \emph{Multi-step retrieval and reasoning improves radiology question answering with large language models}, npj Digit.\ Med.\ 2025.
+  \item \textbf{A.~Maier} et~al., \emph{Agentic Autoresearch for CT Reconstruction}, 2026: \url{https://github.com/akmaier/Agent4CT}
+  \item M.~Dombrowski, B.~Kainz, \emph{A Data-Interventional Framework for Auditing Privacy and Fairness in Generative Medical Imaging}, MELBA 2026 \,\textbullet\, M.~Dombrowski et~al., \emph{TraceDiffusion}, arXiv:2611.35844 \,\textbullet\, \emph{Image Generation Diversity Issues and How to Tame Them}, CVPR 2025.
+  \item C.~I.~Bercea et~al., \emph{NOVA}, NeurIPS 2025 \,\textbullet\, C.~Diana-Albelda et~al., arXiv:2610.28255 \,\textbullet\, B.~Schaper et~al., ISBI 2026.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{References (3/3)}{Further work}
+\vspace*{-0.4em}
+\scriptsize
+\linespread{0.88}\selectfont
+\begin{itemize}\itemsep=0.1em
+  \item M.~Knolle, M.~J.~Menten, F.~Jungmann, F.~Meissen, B.~Glocker, D.~Rueckert, G.~Kaissis, \emph{Disparate privacy risks from medical AI}, Nature 2026, doi:10.1038/s41586-026-10688-0.
+  \item K.~Vrettos et~al., \emph{Automated screening of privacy risks in medical AI}, arXiv:2610.30229 (preprint).
+  \item S.~U.~H.~Dar et~al., \emph{Unconditional latent diffusion models memorize patient imaging data}, Nat.\ Biomed.\ Eng.\ 2025.
+  \item A.~Ziller et~al., \emph{Reconciling privacy and accuracy in AI for medical imaging}, Nat.\ Mach.\ Intell.\ 2024 \,\textbullet\, M.~Bak et~al., \emph{Federated learning is not a cure-all for data ethics}, Nat.\ Mach.\ Intell.\ 2024.
+  \item B.~Glocker et~al., \emph{Risk of Bias in Chest Radiography Deep Learning Foundation Models}, Radiol.\ AI 2023.
+  \item Y.~Yang et~al., \emph{Demographic bias of expert-level vision-language foundation models in medical imaging}, Sci.\ Adv.\ 2025.
+  \item A.~M.~Bean et~al., \emph{Reliability of LLMs as medical assistants for the general public}, Nat.\ Med.\ 2026.
+  \item D.~A.~Alber et~al., \emph{Medical large language models are vulnerable to data-poisoning attacks}, Nat.\ Med.\ 2025.
+  \item P.~Hager et~al., \emph{Evaluation and mitigation of the limitations of large language models in clinical decision-making}, Nat.\ Med.\ 2024.
+  \item Bavarian AI Foundation Model Initiative: \url{https://www.ai-bay.eu}
+\end{itemize}
+\end{frame}
+
+
 \begin{frame}[t]{Thank you! Questions?}
 \vspace{0.8em}
 \begin{columns}[T]
@@ -1544,13 +713,15 @@ What does it mean for science?
     \centering
     {\Large Slides on GitHub}\\[0.8em]
     \includegraphics[height=8.4cm]{talk/qr_github.png}\\[0.5em]
-    {\scriptsize\ttfamily github.com/akmaier/AIMed2026Slides/tree/ewha-seminar-2026}
+    {\scriptsize\ttfamily github.com/akmaier/AIMed2026Slides/tree/trustfmi-accv-2026}
   \end{column}
   \begin{column}{0.5\textwidth}
-    \centering
-    {\Large Agent M on GitHub}\\[0.8em]
-    \includegraphics[height=8.4cm]{talk/qr_agentm.png}\\[0.5em]
-    {\scriptsize\ttfamily akmaier.github.io/agent-m}
+    \vspace{2.0em}
+    {\Large\bfseries\color{FAUBlue} Also today}\\[0.8em]
+    {\large \textbf{Poster P02}, 14:20, Room 1003:\\[0.2em]
+     Siming Bayer, \emph{The Text Beside the Image: Detection, Utility and Leakage
+     for Trustworthy Multimodal Medical Data and Beyond}}\\[1.4em]
+    {\large \textbf{Panel}, 17:30:\\[0.2em] \emph{Beyond Foundation Models: Building Reliable and Accountable Medical AI}}
   \end{column}
 \end{columns}
 \end{frame}

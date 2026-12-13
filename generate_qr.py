@@ -18,7 +18,7 @@ from qrcode.constants import ERROR_CORRECT_M
 FIG = Path(__file__).parent / "output_tex" / "figures" / "talk"
 QR_CODES = [
     # closing slide: this branch on GitHub
-    ("https://github.com/akmaier/AIMed2026Slides/tree/ewha-seminar-2026",
+    ("https://github.com/akmaier/AIMed2026Slides/tree/trustfmi-accv-2026",
      FIG / "qr_github.png"),
     # closing slide: Agent M, the companion tool to the book Vibe Coding
     ("https://akmaier.github.io/agent-m/",

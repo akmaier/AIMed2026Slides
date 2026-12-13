@@ -39,7 +39,9 @@ FIG_DIR = ROOT / "output_tex" / "figures"
 PAGES_DIR = ROOT / "build_pptx" / "pages"
 # Write the regenerated deck *inside* build_pptx/ so we never clobber
 # the manually-edited committed copy at the repo root.
-OUT = ROOT / "build_pptx" / "Whats_Next_in_Medical_AI_Ewha_2026.pptx"
+OUT = ROOT / "build_pptx" / "Measuring_Trust_Medical_FM_TrustFMI_ACCV_2026.pptx"
+# Speaker notes: "## <text on the slide>" headings in slide order, note text below.
+NOTES = ROOT / "output_tex" / "notes.md"
 
 # Subheading text on the page -> (gif filename, source png filename)
 TARGETS = {
@@ -139,7 +141,19 @@ def gif_placement(page_png: Path, source_png: Path,
     return full_x / pW, full_y / pH, full_w / pW, full_h / pH
 
 
+def load_notes() -> list[tuple[str, str]]:
+    """[(key, note)] in slide order; key = text that appears on the slide's first lines."""
+    if not NOTES.exists():
+        return []
+    out = []
+    for blk in re.split(r"^## ", NOTES.read_text(encoding="utf-8"), flags=re.M)[1:]:
+        key, _, body = blk.partition("\n")
+        out.append((key.strip(), body.strip()))
+    return out
+
+
 def main() -> None:
+    notes = load_notes()
     rasterize()
     page_files = sorted(PAGES_DIR.glob("page-*.png"))
     texts = page_texts()
@@ -157,6 +171,12 @@ def main() -> None:
         )
 
         text = texts[i - 1]
+        flat = re.sub(r"\s+", " ", text).replace("\u2013", "-").replace("\u2014", "-")
+        norm = lambda t: re.sub(r"\s+", " ", t.replace("--", "-").replace("\u2019", "'")).strip()
+        if notes and norm(notes[0][0]) in norm(flat):
+            key, note = notes.pop(0)
+            slide.notes_slide.notes_text_frame.text = note
+            print(f"  page {i}: notes '{key}'")
         if text.startswith(MOTION_MARKER):
             for gif, xc, yc, side in MOTION_GIFS:
                 slide.shapes.add_picture(
@@ -183,6 +203,8 @@ def main() -> None:
             print(f"  page {i}: overlaid {gif_name} "
                   f"x={xf:.4f} y={yf:.4f} w={wf:.4f} h={hf:.4f}")
 
+    if notes:
+        raise SystemExit(f"speaker notes not placed: {[k for k, _ in notes]}")
     prs.save(str(OUT))
     print(f"\nWrote {OUT} ({OUT.stat().st_size:,} bytes, "
           f"{len(page_files)} slides)")

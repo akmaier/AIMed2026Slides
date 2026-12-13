@@ -1,82 +1,43 @@
-# What's Next in Medical AI? From Deep Learning to Agentic AI — Invited seminar, Ewha Womans University 2026
+# From Aggregate Metrics to Patient-Level Risk: Measuring Trust in Medical Foundation Models — TrustFMI @ ACCV 2026
 
-Slides for the BK21 invited seminar **“What's Next in Medical AI? From Deep Learning to
-Agentic AI”** by Andreas Maier (FAU Erlangen-Nürnberg) at the **Department of Artificial
-Intelligence, Ewha Womans University, Seoul — Friday, 11 December 2026, 12:30–13:30**
-(30–45 minutes plus discussion). Host: Jang-Hwan Choi.
+Slides for invited talk 1 by Andreas Maier (FAU Erlangen-Nürnberg) at **TrustFMI — Trustworthy
+Foundation Models in Medical Imaging**, workshop W01 at **ACCV 2026**, Osaka International
+Convention Center, 10th floor, Room 1004 — **Monday, 14 December 2026, 13:10–13:45**.
+Workshop: <https://rashedlab.github.io/TrustFMI>. Branch `trustfmi-accv-2026`, forked from
+`ewha-seminar-2026` (same FAU template and build).
 
-This is the `ewha-seminar-2026` branch, forked from `shenkang-prl-visit-2026` (“AI in
-Medicine”, 4 November 2026). Differences:
+* 29 slides, about 25 minutes of speaking time (timings in the speaker notes), 10 minutes for
+  questions.
+* **Speaker notes** for every content slide are in `output_tex/notes.md` and embedded in the PPTX
+  (`build_pptx.py` matches each `## heading` to the slide that shows that text).
+* Every number is taken from the abstract of the cited paper; schematic plots are labelled.
+  Preprints are labelled on the slides.
+* Literature review behind the talk (own group, Bernhard Kainz, wider field): see the mail project
+  `accv_2026_trustfmi/litreview/` (not in this repository).
 
-* English only: no Chinese subheadings, no WeChat QR code; builds with pdflatex.
-* Only FAU template colors in boxes, diagrams and highlights.
-* New section **“Examples from the lab”** with four examples:
-  * **Deep Risk Estimator** (3 new slides, before Agent4CT): the bound, CT reconstructions, and
-    how much training data known operators save. Source: [arXiv:2605.08517](https://arxiv.org/abs/2605.08517)
-    and <https://github.com/akmaier/KnownOperatorCT>, `sample_efficiency_256`.
-  * **Agent4CT** (1 → 4 slides): the loop, the ranking reversal under noise, who did what.
-    Source: <https://github.com/akmaier/Agent4CT>, `paper/tex/main.tex`.
-  * **VesselROVER** (1 → 3 slides): the idea, the clinical result, the limits.
-    Source: <https://github.com/akmaier/VesselROVER>, `paper/main_extended.tex`.
-  * **Vessels Across Modalities** (3 new slides): known operators for vessel segmentation
-    across imaging modalities, submission to MIDL 2027. **Preliminary numbers**, state of
-    10 December 2026.
-* The two UnderstandingVCS slides (Atari paper, [arXiv:2606.22447](https://arxiv.org/abs/2606.22447))
-  are back from `puls-retreat-2026`, right after the conference data; facts updated.
-* “Almost everything is easy now…” has its own section divider; *What does it mean for
-  science?* now opens the closing part (publishing, speed, opportunities and risks, five rules).
-* The closing slide has two QR codes: this branch and Agent M.
+## Storyline
 
-## Slides and timing
-
-About 47 minutes in total (estimate, not rehearsed). Skipping the slides marked ○ saves about
-9 minutes.
-
-| # | Slide | min |
+| # | Section | Slides |
 |---|---|---|
-| 1–3 | Title, About the Speaker, Pattern Recognition Lab | 2 |
-| 4–7 ○ | History, team, research areas, work at the lab | 2.5 |
-| 8–9 | Motion Compensation (GIFs in the PPTX), Outline | 1.5 |
-| 10–22 | What is deep learning? (known operators on 20–21 prepare 50–52, 55 and 60–62) | 6 |
-| 23–41 | What is agentic AI? (GIFs on 29–31; Agent4MR, vibe coding, Agent M) | 9.5 |
-| 42–46 ○ | Almost everything is easy now… (ConferenceStats) | 2.5 |
-| 47–48 | UnderstandingVCS, the Atari paper (GIF on 48) | 2 |
-| 49–52 | Examples from the lab: Deep Risk Estimator | 3 |
-| 53–56 | Agent4CT | 5 |
-| 57–59 | VesselROVER (○ 57 and 59) | 3.5 |
-| 60–62 | Vessels Across Modalities (○ 62) | 3.5 |
-| 63 | Living PRISMA Reviews | 1.5 |
-| 64–68 | What does it mean for science? (○ 65) | 4 |
-| 69–70 | References, Thank you | 0.5 |
+| 1–4 | Title, speaker, thesis ("An average is not a safety property"), outline | 4 |
+| 5–7 | Medical data are biometric: chest X-ray re-identification (Packhäuser), speech (Tayebi Arasteh), fetal ultrasound | 3 |
+| 8–13 | The average hides the patient: operating point and threshold fairness (AUCReshaping, Lotfinia et al.), patient-level privacy (Knolle et al., Nature 2026), Agent4CT noise reversal, further evidence (Vrettos et al., selective linkage, Dar et al.), benchmarks vs. deployment | 6 |
+| 14–18 | Trust can be engineered: four levers, PriCheXy-Net and synthetic CXR, speech anonymisation and DP, DP review and federated learning | 5 |
+| 19–22 | Generative and multimodal models (Kainz lab: memorisation audit, TraceDiffusion, IRS, NOVA; FAU: SpeechCT-CLIP, CXR-CML, RaR) | 4 |
+| 23–25 | Openness and the Bavarian AI foundation model initiative; four questions before deployment | 3 |
+| 26–29 | References (3), thank you (QR, poster P02, panel) | 4 |
 
-## Image credits
+## Figure credits
 
-Vessel images on slides 60 and 61: CHASE_DB1 (Fraz et al. 2012), RECOVERY-FA19 (Ding et al.
-2020), OCTA-500 (Li et al. 2024), CCM-Seg (Qiao et al. 2026), all CC BY 4.0, and ARCADE
-(Popov et al. 2024), CC0. Cropped and contrast-stretched for display. No images from datasets
-with restricted terms are used. CT panels on slide 55: Agent4CT paper, Fig. 4 (central crop). Reconstructions on slide 51: KnownOperatorCT repository.
+`figures/talk/kainz_saf_audit.png`: cropped from Dombrowski & Kainz, arXiv:2609.26623, Fig. 1,
+CC BY 4.0. CT panels: Agent4CT paper (own work). All other diagrams are drawn in TikZ.
 
 ## Build
 
-The deck is typeset in LaTeX; PowerPoint is only the container for presenting and for the
-animated GIFs.
-
 ```
 cd output_tex
-pdflatex main.tex && pdflatex main.tex    # twice: remember-picture overlays
+pdflatex main.tex && pdflatex main.tex
 cd ..
-python3 build_pptx/build_pptx.py          # PDF pages at 200 dpi + GIF overlays
-cp build_pptx/Whats_Next_in_Medical_AI_Ewha_2026.pptx .
+python3 build_pptx/build_pptx.py          # PDF pages at 200 dpi + speaker notes
+cp build_pptx/Measuring_Trust_Medical_FM_TrustFMI_ACCV_2026.pptx .
 ```
-
-`build_pptx.py` finds the GIF slides by their subheading, so slides can be added or removed
-without touching it. The QR codes are generated by `generate_qr.py`.
-
-## Other versions of the deck
-
-`mamma-ostsachsen-2026` (German), `bvb-verbundkonferenz-2026` (German), `shenkang-prl-visit-2026`,
-`shanghai-sino-euro-2026`, `wch-radiology-summit-2026`, `gdlh-gesundheitsdaten-2026` (German),
-`robotics-ai-hackathon-2026`, `puls-retreat-2026`, `visual-heritage-2026`, `dldxhealth-2026`,
-`main` (AIMed 2026, Kraków), `india-talk`, `de-msd-senso` (German), `bacai-vibe-coding`,
-`wch-80-years-orthopedics`, `west-china-collaboration-2026`,
-`baiosphere-medical-2026-opening` / `…-closing`.
