@@ -114,10 +114,10 @@ Retrieval and reasoning with Soroosh Tayebi Arasteh: 25 LLMs from 0.5 to 670 bil
 [0:05] Last step: who builds these models.
 
 ## The Bavarian AI Foundation Model Initiative
-[0:45] This is the Bavarian foundation AI model initiative: the handover of the Blue Swan platform, the compute behind it. You may recognise a few faces. Health is one of the two focus areas, and half of the funding goes to health.
+[0:30] This is the Bavarian foundation AI model initiative: the handover of the Blue Swan platform, the compute behind it. You may recognise a few faces.
 
 ## You can only audit what you can inspect
-[1:00] In Bavaria, the AI foundation model initiative builds open, multimodal foundation models; health is one of two focus areas, and FAU, TUM and LMU are jointly responsible for the medical model. 54.5 million euro in AI processors, 48 researchers at 11 universities.
+[1:00] In Bavaria, the AI foundation model initiative builds open, multimodal foundation models; health is one of two focus areas and receives half of the funding, and FAU, TUM and LMU are jointly responsible for the medical model. 54.5 million euro in AI processors, 48 researchers at 11 universities, 28 early-career positions.
 So this talk is not a warning from the sidelines: we are building one of these models, and the privacy audit I showed comes from our partner TUM.
 Openness does not make a model safe. It makes independent measurement possible, and that creates an obligation to do it.
 
