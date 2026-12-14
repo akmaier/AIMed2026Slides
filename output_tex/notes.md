@@ -10,7 +10,7 @@ Most of the work I show today was done by people in my group, in particular Kai 
 [0:20] Why does this matter more for foundation models? One model is pretrained once and then reused for diagnosis, segmentation, report generation and retrieval.
 
 ## Trust Needs Measurement
-[0:20] Everything the representation picks up during pretraining travels into every one of these applications: the identity signal of the patient, shortcuts, subgroup gaps, memorised individuals. The dark dots: the same hidden properties sit in every downstream task.
+[0:20] Everything the representation picks up during pretraining travels into every one of these applications: the identity signal of the patient, shortcuts, subgroup gaps, memorised individuals.
 
 ## Trust Needs Measurement
 [0:15] And what do we report? For each task, one aggregate number.
@@ -113,6 +113,9 @@ Retrieval and reasoning with Soroosh Tayebi Arasteh: 25 LLMs from 0.5 to 670 bil
 
 ## Openness creates an obligation to audit
 [0:05] Last step: who builds these models.
+
+## The Bavarian AI Foundation Model Initiative
+[0:45] This is the team behind it: the researchers of the Bavarian AI foundation model initiative, at DLD Health x BAIOSPHERE in Munich in June. You may recognise a few faces. Health is one of the two focus areas, and half of the funding goes to health.
 
 ## You can only audit what you can inspect
 [1:00] In Bavaria, the AI foundation model initiative builds open, multimodal foundation models; health is one of two focus areas, and FAU, TUM and LMU are jointly responsible for the medical model. 54.5 million euro in AI processors, 48 researchers at 11 universities.

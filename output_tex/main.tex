@@ -110,12 +110,11 @@
   \onslide<2->{
     \node[hid] (h) at (-12.0,0) {\textbf{What it inherits}\\[0.4em] identity signal\\ shortcuts\\ subgroup gaps\\ memorised patients};
     \draw[harr] (h.east) -- (f.west);
-    \foreach \k in {1,...,4} \node[circle, fill=BaseDarkColor, minimum size=0.45cm, inner sep=0pt] (d\k) at ($(t\k.east)+(0.5,0)$) {};
   }
   % step 3: what we report
   \onslide<3->{
     \node[rep] (r) at (11.9,0) {\textbf{What we report}\\[0.4em] one aggregate number\\ per task};
-    \foreach \k in {1,...,4} \draw[arr] ($(t\k.east)+(0.75,0)$) -- (r.west);
+    \foreach \k in {1,...,4} \draw[arr] (t\k.east) -- (r.west);
   }
 \end{tikzpicture}\\[1.6em]
 \onslide<4->{{\LARGE\bfseries\color{FAUBlue} An average is not a safety property.}}
@@ -599,19 +598,18 @@ Generative and multimodal models: evaluate the task
 \vspace{0.6em}
 \begin{center}
 \begin{tikzpicture}[font=\sffamily,
-    col/.style={draw=FAUBlue, line width=1pt, rounded corners=6pt, fill=BaseColorD, text width=9.0cm,
-                minimum height=9.6cm, align=left, inner sep=4mm, anchor=north}]
-  \node[col] at (0,0) {{\Large\bfseries\color{FAUBlue} SpeechCT-CLIP}\\[0.5em]
-    {\large Radiology is dictated -- but models read text.\\[0.5em]
-     Speech + 3-D CT in one space via distillation from text CLIP.\\[0.6em]}
-    \bignum{0.62 $\rightarrow$ 0.71}\\{\large zero-shot F1, 88\,\% of the gap closed}};
-  \node[col] at (10.0,0) {{\Large\bfseries\color{FAUBlue} CXR-CML}\\{\normalsize Chest X-ray Contrastive Metric Learning}\\[0.4em]
-    {\large CLIP works on frequent findings -- and fails on the long tail.\\[0.5em]
-     Class weighting aligned with the latent space.\\[0.6em]}
-    \bignum{+7}\\{\large points zero-shot AUC, 40 classes, MIMIC-CXR}};
-  \node[col] at (20.0,0) {{\Large\bfseries\color{FAUBlue} Retrieval and Reasoning}\\[0.5em]
-    {\large 25 LLMs, 0.5\,B to 670\,B parameters, 104 expert and 65 board questions.\\[0.6em]}
-    \bignum{75 vs.\ 67\,\%}\\{\large accuracy vs.\ zero-shot\\ (69\,\% conventional RAG); fewer hallucinations}};
+    col/.style={draw=FAUBlue, line width=1pt, rounded corners=6pt, fill=BaseColorD, inner sep=4mm, anchor=north}]
+  \newcommand{\colbox}[4]{\begin{minipage}[t][10.0cm][t]{8.8cm}\raggedright
+    {\Large\bfseries\color{FAUBlue} #1}\\{\normalsize #2}\\[0.5em]{\large #3}\\[0.5em]#4\end{minipage}}
+  \node[col] at (0,0) {\colbox{SpeechCT-CLIP}{Speech and 3-D CT in one space}
+    {Radiology is dictated -- but models read text.\\[0.4em] Distillation from a text CLIP model.}
+    {\bignum{0.62 $\rightarrow$ 0.71}\\{\large zero-shot F1, 88\,\% of the gap closed}}};
+  \node[col] at (10.4,0) {\colbox{CXR-CML}{Chest X-ray Contrastive Metric Learning}
+    {CLIP works on frequent findings -- and fails on the long tail.\\[0.4em] Class weighting aligned with the latent space.}
+    {\bignum{+7}\\{\large points zero-shot AUC, 40 classes, MIMIC-CXR}}};
+  \node[col] at (20.8,0) {\colbox{RaR}{Multi-step Retrieval and Reasoning}
+    {25 LLMs, 0.5\,B to 670\,B parameters, 104 expert and 65 board questions.}
+    {\bignum{75 vs.\ 67\,\%}\\{\large accuracy vs.\ zero-shot (69\,\% conventional RAG); fewer hallucinations}}};
 \end{tikzpicture}
 \end{center}
 \vfill
@@ -626,6 +624,17 @@ Generative and multimodal models: evaluate the task
 % ==========================================================================
 \begin{frame}[t,title]{-}
 Openness creates an obligation to audit
+\end{frame}
+
+% Photo: ai-bay.eu, journal "DLD Health x BAIOSPHERE" (12 June 2026), © Dominik Gigler / DLD Burda.
+% 50 % of the funding for health: Andreas Maier, 2026-12-14.
+\begin{frame}[t]{Open Foundation Models}{The Bavarian AI Foundation Model Initiative}
+\vspace{0.2em}
+\begin{center}
+  \includegraphics[height=0.62\textheight]{talk/aibay_dld_group.jpg}\\[0.1em]
+  {\scriptsize\color{BaseDarkColor} Researchers of the initiative at DLD Health x BAIOSPHERE, Munich, 12 June 2026 \,\textbullet\, Photo: \copyright~Dominik Gigler / DLD Burda}\\[0.5em]
+  {\large\bfseries\color{FAUBlue} Health is one of two focus areas -- and receives 50\,\% of the funding.}
+\end{center}
 \end{frame}
 
 % ai-bay.eu (Bayerische KI-Basismodell-Initiative); FAU/TUM/LMU role in AM's own words

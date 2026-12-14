@@ -6,7 +6,7 @@ Convention Center, 10th floor, Room 1004 — **Monday, 14 December 2026, 13:10�
 Workshop: <https://rashedlab.github.io/TrustFMI>. Branch `trustfmi-accv-2026`, forked from
 `ewha-seminar-2026` (same FAU template and build).
 
-* 33 PDF pages (slide 3 builds in four steps), about 25 minutes of speaking time (timings in the speaker notes), 10 minutes for
+* 34 PDF pages (slide 3 builds in four steps), about 25 minutes of speaking time (timings in the speaker notes), 10 minutes for
   questions.
 * **Speaker notes** for every content slide are in `output_tex/notes.md` and embedded in the PPTX
   (`build_pptx.py` matches each `## heading` to the slide that shows that text).
@@ -31,7 +31,7 @@ Workshop: <https://rashedlab.github.io/TrustFMI>. Branch `trustfmi-accv-2026`, f
 ## Figure credits
 
 `figures/talk/kainz_saf_audit.png`: cropped from Dombrowski & Kainz, arXiv:2609.26623, Fig. 1,
-CC BY 4.0. CT panels: Agent4CT paper (own work). All other diagrams are drawn in TikZ.
+CC BY 4.0. CT panels: Agent4CT paper (own work). Group photo `figures/talk/aibay_dld_group.jpg`: ai-bay.eu, DLD Health x BAIOSPHERE, 12 June 2026, © Dominik Gigler / DLD Burda (credited on the slide). All other diagrams are drawn in TikZ.
 
 ## Build
 
