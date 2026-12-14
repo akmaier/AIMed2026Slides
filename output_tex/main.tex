@@ -89,23 +89,36 @@
 % 3 - Opening thesis
 % ==========================================================================
 \begin{frame}[t]{Trust Needs Measurement}{Reused everywhere -- and so are their hidden properties}
-\vspace{0.8em}
+\vspace{2.4em}
 \begin{center}
 \begin{tikzpicture}[font=\sffamily,
-    fm/.style={circle, fill=FAUBlue, text=white, minimum size=4.2cm, align=center, font=\sffamily\Large\bfseries},
-    task/.style={draw=FAUBlue, line width=1pt, rounded corners=5pt, fill=BaseColorC, minimum width=5.4cm,
-                 minimum height=1.6cm, align=center, font=\sffamily\large},
-    hid/.style={draw=BaseDarkColor, dashed, line width=1pt, rounded corners=5pt, fill=BaseColorD,
-                text width=8.2cm, align=center, font=\sffamily\large, inner sep=3mm},
-    arr/.style={-{Latex[length=3.5mm]}, line width=1.6pt, draw=FAUBlue}]
-  \node[fm] (f) at (0,0) {Foundation\\model};
-  \foreach \t/\y [count=\k] in {{Diagnosis}/2.6, {Segmentation}/0.9, {Report generation}/-0.8, {Retrieval}/-2.5}
-    {\node[task] (t\k) at (8.6,\y) {\t}; \draw[arr] (f) -- (t\k.west);}
-  \node[hid] (h) at (-10.2,1.3) {\textbf{What it inherits}\\[0.2em] identity signal, shortcuts,\\ subgroup gaps, memorised patients};
-  \node[hid] (m) at (-10.2,-1.9) {\textbf{What we report}\\[0.2em] one aggregate number};
-  \draw[arr, draw=BaseDarkColor, dashed] (h.east) -- (f);
-\end{tikzpicture}\\[1.4em]
-{\LARGE\bfseries\color{FAUBlue} An average is not a safety property.}
+    fm/.style={circle, fill=FAUBlue, text=white, minimum size=4.0cm, align=center, font=\sffamily\Large\bfseries},
+    task/.style={draw=FAUBlue, line width=1pt, rounded corners=5pt, fill=BaseColorC, minimum width=5.6cm,
+                 minimum height=1.25cm, align=center, font=\sffamily\large},
+    hid/.style={draw=BaseDarkColor, line width=1pt, rounded corners=5pt, fill=BaseColorD,
+                text width=6.2cm, minimum height=4.0cm, align=center, font=\sffamily\large, inner sep=3mm},
+    rep/.style={draw=FAUBlue, line width=1pt, rounded corners=5pt, fill=white,
+                text width=5.8cm, minimum height=4.0cm, align=center, font=\sffamily\large, inner sep=3mm},
+    arr/.style={-{Latex[length=3.5mm]}, line width=1.6pt, draw=FAUBlue},
+    harr/.style={-{Latex[length=3.5mm]}, line width=1.6pt, draw=BaseDarkColor, dashed}]
+  \useasboundingbox (-15.5,-3.8) rectangle (15.5,3.8);
+  % step 1: one model, many tasks
+  \node[fm] (f) at (-4.6,0) {Foundation\\model};
+  \foreach \t/\y [count=\k] in {{Diagnosis}/3.0, {Segmentation}/1.0, {Report generation}/-1.0, {Retrieval}/-3.0}
+    {\node[task] (t\k) at (2.5,\y) {\t}; \draw[arr] (f) -- (t\k.west);}
+  % step 2: what it inherits travels along
+  \onslide<2->{
+    \node[hid] (h) at (-12.0,0) {\textbf{What it inherits}\\[0.4em] identity signal\\ shortcuts\\ subgroup gaps\\ memorised patients};
+    \draw[harr] (h.east) -- (f.west);
+    \foreach \k in {1,...,4} \node[circle, fill=BaseDarkColor, minimum size=0.45cm, inner sep=0pt] (d\k) at ($(t\k.east)+(0.5,0)$) {};
+  }
+  % step 3: what we report
+  \onslide<3->{
+    \node[rep] (r) at (11.9,0) {\textbf{What we report}\\[0.4em] one aggregate number\\ per task};
+    \foreach \k in {1,...,4} \draw[arr] ($(t\k.east)+(0.75,0)$) -- (r.west);
+  }
+\end{tikzpicture}\\[1.6em]
+\onslide<4->{{\LARGE\bfseries\color{FAUBlue} An average is not a safety property.}}
 \end{center}
 \end{frame}
 
@@ -390,27 +403,31 @@ Trust can be engineered -- and measured
 \end{frame}
 
 \begin{frame}[t]{Engineering Trust}{Four levers -- each with a measured price}
-\vspace{0.6em}
+\vspace{0.4em}
 \begin{center}
 \begin{tikzpicture}[font=\sffamily,
-    hd/.style={fill=FAUBlue, text=white, font=\sffamily\large\bfseries, minimum height=1.3cm, text width=5.9cm, align=center},
-    c1/.style={fill=BaseColorC, text width=5.9cm, minimum height=2.5cm, align=center, font=\sffamily\large},
-    c2/.style={fill=BaseColorD, text width=5.9cm, minimum height=2.5cm, align=center, font=\sffamily\large},
-    rh/.style={text width=5.0cm, align=right, font=\sffamily\large\bfseries, text=FAUBlue}]
-  \foreach \x/\t in {0/{Anonymisation}, 6.3/{Synthetic data}, 12.6/{Differential privacy}, 18.9/{Federated learning}}
-    \node[hd] at (\x,0) {\t};
-  \node[rh] at (-5.6,-2.0) {protects};
-  \node[rh] at (-5.6,-4.6) {measured price};
-  \node[c1] at (0,-2.0)    {identity in the\\ shared image or voice};
-  \node[c1] at (6.3,-2.0)  {no real patient\\ in the shared data};
-  \node[c1] at (12.6,-2.0) {individuals in the\\ trained model};
-  \node[c1] at (18.9,-2.0) {raw data never\\ leaves the site};
-  \node[c2] at (0,-4.6)    {small utility loss,\\ disorder-specific};
-  \node[c2] at (6.3,-4.6)  {3.5\,\% AUC gap;\\ diversity gap};
-  \node[c2] at (12.6,-4.6) {fine at $\varepsilon\approx10$,\\ costly at $\varepsilon\approx1$};
-  \node[c2] at (18.9,-4.6) {governance and consent\\ still open};
-\end{tikzpicture}\\[1.0em]
-{\Large\bfseries\color{FAUBlue} Privacy, utility and fairness -- measured together, not assumed.}
+    cell/.style={minimum width=6.1cm, text width=5.8cm, minimum height=2.15cm, align=center,
+                 font=\sffamily\normalsize, inner sep=1mm},
+    hd/.style={cell, fill=FAUBlue, text=white, font=\sffamily\normalsize\bfseries, minimum height=1.3cm},
+    rh/.style={text width=3.6cm, align=right, font=\sffamily\normalsize\bfseries, text=FAUBlue, anchor=east}]
+  \foreach \c/\t in {0/{Anonymisation}, 1/{Synthetic data}, 2/{Differential privacy}, 3/{Federated learning}}
+    \node[hd] at (6.3*\c,0) {\t};
+  \foreach \r/\l/\f in {1/{protects}/BaseColorC, 2/{measured price}/BaseColorD, 3/{blind spot}/BaseColorC} {
+    \node[rh] at (-3.3,-0.65-2.3*\r+1.15) {\l};
+    \foreach \c in {0,...,3} \fill[\f] (6.3*\c-3.05,-0.65-2.3*\r+2.3-0.05) rectangle (6.3*\c+3.05,-0.65-2.3*\r+0.05);
+  }
+  \foreach \c/\a/\b/\x in {
+      0/{identity in the shared image or voice}/{small utility loss, depends on the disorder}/{residual identity the attack does not see},
+      1/{no real patient in the shared data}/{3.5\,\% AUC gap; reduced diversity}/{memorised or missing rare cases},
+      2/{each individual in the trained model}/{accuracy kept at $\varepsilon\approx10$, clear loss at $\varepsilon\approx1$}/{data errors hidden by the noise},
+      3/{raw data never leaves the site}/{close to pooled training}/{data quality at other sites unseen; governance open}} {
+    \node[cell] at (6.3*\c,-1.8) {\a};
+    \node[cell] at (6.3*\c,-4.1) {\b};
+    \node[cell] at (6.3*\c,-6.4) {\x};
+  }
+\end{tikzpicture}\\[0.6em]
+{\normalsize $\varepsilon$ = privacy budget: adding or removing one patient changes the probability of any model output by at most a factor $e^{\varepsilon}$ -- smaller is more private.}\\[0.4em]
+{\large\bfseries\color{FAUBlue} Privacy, utility and fairness -- measured together, not assumed.}
 \end{center}
 \end{frame}
 
@@ -477,30 +494,40 @@ Trust can be engineered -- and measured
 % Mohammadi, ..., Maier, Tayebi Arasteh, npj Digit Med 2026; Ziller et al. NMI 2024;
 % Tayebi Arasteh et al. Interspeech 2023 (FL); Bak et al. NMI 2024
 \begin{frame}[t]{Engineering Trust}{Differential privacy and federated learning: read the numbers}
-\vspace{0.6em}
+\vspace{0.3em}
+\begin{center}
+  {\large \textbf{Privacy budget $\varepsilon$:} one patient changes any output probability by at most a factor $e^{\varepsilon}$
+  ($\varepsilon\approx1$: strong, $\varepsilon\approx10$: weak).}
+\end{center}
+\vspace{0.2em}
 \begin{columns}[T]
   \begin{column}{0.48\textwidth}
     \begin{block}{Differential privacy -- 74 studies}
-      \begin{itemize}\itemsep=0.4em\large
-        \item Clinically acceptable at $\varepsilon\approx10$; substantial loss at $\varepsilon\approx1$.
-        \item Few studies check fairness -- several find DP \textbf{widens} subgroup gaps.
-        \item Large budgets can already stop reconstruction attacks (Ziller et al.).
-      \item Chest X-ray pretraining: \textbf{+15.3\,\%} AUROC at the strictest budget, best in the worst subgroup.
+      \begin{itemize}\itemsep=0.35em\large
+        \item $\varepsilon\approx10$: accuracy kept. $\varepsilon\approx1$: clear loss.
+        \item Few studies check fairness -- some find DP \textbf{widens} subgroup gaps.
+        \item Chest X-ray pretraining: \textbf{+15.3\,\%} AUROC at the strictest budget.
       \end{itemize}
     \end{block}
-    {\small\color{BaseDarkColor} Mohammadi, \dots, Tayebi Arasteh, \emph{npj Digit.\ Med.} 2026 \,\textbullet\, Ziller et al., \emph{Nat.\ Mach.\ Intell.} 2024 \,\textbullet\, Tayebi Arasteh et al., arXiv:2601.19618}
   \end{column}
   \begin{column}{0.48\textwidth}
     \begin{block}{Federated learning}
-      \begin{itemize}\itemsep=0.4em\large
-        \item Parkinson's detection from speech: German, Spanish, Czech, three institutions.
-        \item Beats every local model, close to pooled training -- \textbf{no data sharing}.
-        \item But federation alone does not settle consent, governance or benefit sharing.
+      \begin{itemize}\itemsep=0.35em\large
+        \item Parkinson's from speech, three languages and sites: beats every local model.
+        \item Does not settle consent or governance.
       \end{itemize}
     \end{block}
-    {\small\color{BaseDarkColor} Tayebi Arasteh et al., Interspeech 2023 \,\textbullet\, Bak et al., \emph{Nat.\ Mach.\ Intell.} 2024}
   \end{column}
 \end{columns}
+\vspace{0.4em}
+\begin{center}
+  {\large\bfseries\color{FAUBlue} Blind spot of both: nobody sees the data -- quality problems go unobserved.}
+\end{center}
+\vfill
+\begin{center}
+  {\scriptsize\color{BaseDarkColor} Mohammadi, \dots, Tayebi Arasteh, \emph{npj Digit.\ Med.} 2026 \,\textbullet\,
+   Tayebi Arasteh et al., arXiv:2601.19618 \,\textbullet\, Tayebi Arasteh et al., Interspeech 2023 \,\textbullet\, Bak et al., \emph{Nat.\ Mach.\ Intell.} 2024}
+\end{center}
 \end{frame}
 
 % ==========================================================================
@@ -578,7 +605,7 @@ Generative and multimodal models: evaluate the task
     {\large Radiology is dictated -- but models read text.\\[0.5em]
      Speech + 3-D CT in one space via distillation from text CLIP.\\[0.6em]}
     \bignum{0.62 $\rightarrow$ 0.71}\\{\large zero-shot F1, 88\,\% of the gap closed}};
-  \node[col] at (10.0,0) {{\Large\bfseries\color{FAUBlue} CXR-CML}\\[0.5em]
+  \node[col] at (10.0,0) {{\Large\bfseries\color{FAUBlue} CXR-CML}\\{\normalsize Chest X-ray Contrastive Metric Learning}\\[0.4em]
     {\large CLIP works on frequent findings -- and fails on the long tail.\\[0.5em]
      Class weighting aligned with the latent space.\\[0.6em]}
     \bignum{+7}\\{\large points zero-shot AUC, 40 classes, MIMIC-CXR}};
@@ -589,7 +616,7 @@ Generative and multimodal models: evaluate the task
 \end{center}
 \vfill
 \begin{center}
-  {\small\color{BaseDarkColor} Buess et al., ICASSP 2026 \,\textbullet\, Madhipati, Bhat, Buess, Maier, arXiv:2507.19398 \,\textbullet\,
+  {\small\color{BaseDarkColor} Buess et al., ICASSP 2026 \,\textbullet\, Madhipati, Bhat, Buess, Maier, MICCAI 2025 \,\textbullet\,
    Wind, \dots, Tayebi Arasteh, \emph{npj Digit.\ Med.} 2025}
 \end{center}
 \end{frame}
@@ -635,73 +662,89 @@ Openness creates an obligation to audit
 \end{frame}
 
 \begin{frame}[t]{Before Deployment}{Four questions to ask of every medical foundation model}
-\vspace{0.1em}
+\vspace{1.0em}
 \begin{center}
 \begin{tikzpicture}[font=\sffamily,
-    num/.style={circle, fill=FAUBlue, text=white, minimum size=1.5cm, font=\LARGE\bfseries, inner sep=0pt},
-    txt/.style={anchor=west, font=\LARGE, text height=2.2ex, text depth=0.6ex},
-    sub/.style={anchor=west, font=\large, text=BaseDarkColor}]
-  \foreach \i/\t/\s in {1/{What does the representation retain?}/{identity, shortcuts, memorised patients},
-                        2/{Who carries the risk?}/{the distribution over patients and subgroups, not the mean},
-                        3/{Where will it operate?}/{the clinical operating point, the real population, the workflow},
-                        4/{Which trade-off was actually measured?}/{privacy, utility and fairness -- with numbers}} {
-    \node[num] (n\i) at (0, -2.15*\i) {\i};
-    \node[txt] at (1.2, -2.15*\i+0.3) {\t};
-    \node[sub] at (1.2, -2.15*\i-0.45) {\s};
+    num/.style={circle, fill=FAUBlue, text=white, minimum size=1.2cm, font=\large\bfseries, inner sep=0pt},
+    txt/.style={anchor=west, font=\large, text width=24cm}]
+  \foreach \i/\t/\s in {1/{What does the representation retain?}/{Identity, shortcuts, memorised patients.},
+                        2/{Who carries the risk?}/{The distribution over patients and subgroups, not the mean.},
+                        3/{Where will it operate?}/{The clinical operating point, the real population, the workflow.},
+                        4/{Which trade-off was actually measured?}/{Privacy, utility and fairness -- with numbers.}} {
+    \node[num] at (0, -2.0*\i) {\i};
+    \node[txt] at (1.0, -2.0*\i) {\textbf{\t}\\ \s};
   }
-\end{tikzpicture}\\[0.6em]
-{\LARGE\bfseries\color{FAUBlue} A medical foundation model is a clinical instrument:\\ trust is measured, not declared.}
+\end{tikzpicture}\\[1.2em]
+{\large\bfseries\color{FAUBlue} A medical foundation model is a clinical instrument: trust is measured, not declared.}
 \end{center}
 \end{frame}
-\begin{frame}[t]{References (1/3)}{Our work}
+% References: every DOI resolved on Crossref/OpenAlex on 2026-12-14; arXiv only where no published
+% version was found (Crossref title search).
+\providecommand{\doi}[1]{{\ttfamily\color{FAUBlue} doi:#1}}
+\providecommand{\arxiv}[1]{{\ttfamily\color{FAUBlue} arXiv:#1}}
+\begin{frame}[t]{References (1/4)}{Our work}
 \vspace*{-0.6em}
 \scriptsize
 \linespread{0.88}\selectfont
-\begin{itemize}\itemsep=0em
-  \item K.~Packhäuser, S.~Gündel, N.~Münster, C.~Syben, V.~Christlein, \textbf{A.~Maier}, \emph{Deep learning-based patient re-identification is able to exploit the biometric nature of medical chest X-ray data}, Sci.\ Rep.\ 12:14851, 2022.
-  \item K.~Packhäuser, S.~Gündel, F.~Thamm, F.~Denzinger, \textbf{A.~Maier}, \emph{Deep Learning-based Anonymization of Chest Radiographs: A Utility-Preserving Measure for Patient Privacy}, MICCAI 2023, LNCS.
-  \item K.~Packhäuser, L.~Folle, F.~Thamm, \textbf{A.~Maier}, \emph{Generation of Anonymous Chest Radiographs Using Latent Diffusion Models for Training Thoracic Abnormality Classification Systems}, IEEE ISBI 2023.
-  \item S.~Bhat, \dots, K.~Packhäuser, \dots, \textbf{A.~Maier}, \emph{AUCReshaping: improved sensitivity at high-specificity}, Sci.\ Rep.\ 2023.
-  \item E.~Gäbler, \dots, K.~Packhäuser, \textbf{A.~Maier}, \dots, \emph{Fetal Re-Identification in Multiple Pregnancy Ultrasound Images Using Deep Learning}, IEEE EMBC 2023.
-  \item S.~Tayebi Arasteh, T.~Weise, M.~Schuster, E.~Nöth, \textbf{A.~Maier}, S.~H.~Yang, \emph{The effect of speech pathology on automatic speaker verification: a large-scale study}, Sci.\ Rep.\ 2023.
-  \item S.~Tayebi Arasteh, \dots, K.~Packhäuser, \dots, \textbf{A.~Maier}, S.~H.~Yang, \emph{Addressing challenges in speaker anonymization to maintain utility while ensuring privacy of pathological speech}, Commun.\ Med.\ 2024.
-  \item S.~Tayebi Arasteh, \dots, \textbf{A.~Maier}, S.~H.~Yang, \emph{Differential privacy enables fair and accurate AI-based analysis of speech disorders while protecting patient data}, npj Artif.\ Intell.\ 2025.
-  \item M.~Mohammadi, \dots, \textbf{A.~Maier}, S.~Tayebi Arasteh, \emph{Differential privacy for medical deep learning: methods, tradeoffs, and deployment implications}, npj Digit.\ Med.\ 2026.
-  \item S.~Tayebi Arasteh, \dots, \textbf{A.~Maier}, \dots, \emph{Federated Learning for Secure Development of AI Models for Parkinson's Disease Detection Using Speech from Different Languages}, Interspeech 2023.
+\begin{itemize}\itemsep=0.05em
+  \item K.~Packhäuser, \dots, \textbf{A.~Maier}, \emph{Deep learning-based patient re-identification is able to exploit the biometric nature of medical chest X-ray data}, Sci.\ Rep.\ 12:14851, 2022. \doi{10.1038/s41598-022-19045-3}
+  \item K.~Packhäuser, \dots, \textbf{A.~Maier}, \emph{Deep Learning-Based Anonymization of Chest Radiographs: A Utility-Preserving Measure for Patient Privacy}, MICCAI 2023, LNCS. \doi{10.1007/978-3-031-43898-1\_26}
+  \item K.~Packhäuser, L.~Folle, F.~Thamm, \textbf{A.~Maier}, \emph{Generation of Anonymous Chest Radiographs Using Latent Diffusion Models for Training Thoracic Abnormality Classification Systems}, IEEE ISBI 2023. \doi{10.1109/isbi53787.2023.10230346}
+  \item S.~Bhat, \dots, K.~Packhäuser, \dots, \textbf{A.~Maier}, \emph{AUCReshaping: improved sensitivity at high-specificity}, Sci.\ Rep.\ 13:21097, 2023. \doi{10.1038/s41598-023-48482-x}
+  \item E.~Gäbler, \dots, K.~Packhäuser, \textbf{A.~Maier}, \dots, \emph{Fetal Re-Identification in Multiple Pregnancy Ultrasound Images Using Deep Learning}, IEEE EMBC 2023. \doi{10.1109/embc40787.2023.10340336}
+  \item S.~Tayebi Arasteh, \dots, \textbf{A.~Maier}, S.~H.~Yang, \emph{The effect of speech pathology on automatic speaker verification: a large-scale study}, Sci.\ Rep.\ 13:20476, 2023. \doi{10.1038/s41598-023-47711-7}
+  \item S.~Tayebi Arasteh, \dots, \textbf{A.~Maier}, S.~H.~Yang, \emph{Addressing challenges in speaker anonymization to maintain utility while ensuring privacy of pathological speech}, Commun.\ Med.\ 4:182, 2024. \doi{10.1038/s43856-024-00609-5}
+  \item S.~Tayebi Arasteh, \dots, \textbf{A.~Maier}, S.~H.~Yang, \emph{Differential privacy enables fair and accurate AI-based analysis of speech disorders while protecting patient data}, npj Artif.\ Intell.\ 1:37, 2025. \doi{10.1038/s44387-025-00040-8}
+  \item M.~Mohammadi, \dots, \textbf{A.~Maier}, S.~Tayebi Arasteh, \emph{Differential privacy for medical deep learning: methods, tradeoffs, and deployment implications}, npj Digit.\ Med.\ 9:93, 2026. \doi{10.1038/s41746-025-02280-z}
+  \item S.~Tayebi Arasteh, \dots, \textbf{A.~Maier}, \dots, \emph{Federated Learning for Secure Development of AI Models for Parkinson's Disease Detection Using Speech from Different Languages}, Interspeech 2023. \doi{10.21437/interspeech.2023-2108}
 \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{References (2/3)}{Our work and collaborators}
-\vspace*{-0.4em}
+\begin{frame}[t]{References (2/4)}{Our work}
+\vspace*{-0.6em}
 \scriptsize
 \linespread{0.88}\selectfont
-\begin{itemize}\itemsep=0.1em
-  \item M.~Lotfinia, D.~Truhn, \textbf{A.~Maier}, S.~Tayebi Arasteh, \emph{Race and gender differences in medical imaging models arise at the shared decision threshold}, arXiv:2608.25981.
-  \item S.~Tayebi Arasteh, M.~Lotfinia, S.~Nebelung, D.~Truhn, \emph{Selective Linkage Precision for Released Medical Vision-Language Models}, arXiv:2606.02276.
-  \item S.~Tayebi Arasteh et~al., \emph{The pretraining domain outweighs the training objective in setting the privacy-utility trade-off of differentially private medical image analysis}, arXiv:2601.19618.
-  \item L.~Buess, \dots, \textbf{A.~Maier}, T.~Arias-Vergara, \emph{SpeechCT-CLIP}, ICASSP 2026 \,\textbullet\, R.~Madhipati, S.~Bhat, L.~Buess, \textbf{A.~Maier}, \emph{CXR-CML}, arXiv:2507.19398.
-  \item S.~Wind, \dots, S.~Tayebi Arasteh, \emph{Multi-step retrieval and reasoning improves radiology question answering with large language models}, npj Digit.\ Med.\ 2025.
-  \item \textbf{A.~Maier} et~al., \emph{Agentic Autoresearch for CT Reconstruction}, 2026: \url{https://github.com/akmaier/Agent4CT}
-  \item M.~Dombrowski, B.~Kainz, \emph{A Data-Interventional Framework for Auditing Privacy and Fairness in Generative Medical Imaging}, MELBA 2026 \,\textbullet\, M.~Dombrowski et~al., \emph{TraceDiffusion}, arXiv:2611.35844 \,\textbullet\, \emph{Image Generation Diversity Issues and How to Tame Them}, CVPR 2025.
-  \item C.~I.~Bercea et~al., \emph{NOVA}, NeurIPS 2025 \,\textbullet\, C.~Diana-Albelda et~al., arXiv:2610.28255 \,\textbullet\, B.~Schaper et~al., ISBI 2026.
+\begin{itemize}\itemsep=0.05em
+  \item M.~Lotfinia, D.~Truhn, \textbf{A.~Maier}, S.~Tayebi Arasteh, \emph{Race and gender differences in medical imaging models arise at the shared decision threshold}, preprint, 2026. \arxiv{2608.25981}
+  \item S.~Tayebi Arasteh, M.~Lotfinia, S.~Nebelung, D.~Truhn, \emph{Selective Linkage Precision for Released Medical Vision-Language Models}, preprint, 2026. \arxiv{2606.02276}
+  \item S.~Tayebi Arasteh et~al., \emph{The pretraining domain outweighs the training objective in setting the privacy-utility trade-off of differentially private medical image analysis}, preprint, 2026. \arxiv{2601.19618}
+  \item L.~Buess, \dots, \textbf{A.~Maier}, T.~Arias-Vergara, \emph{SpeechCT-CLIP: Distilling Text-Image Knowledge to Speech for Voice-Native Multimodal CT Analysis}, IEEE ICASSP 2026. \doi{10.1109/icassp55912.2026.11460675}
+  \item R.~Madhipati, S.~Bhat, L.~Buess, \textbf{A.~Maier}, \emph{CXR-CML: Improved Zero-Shot Classification of Long-Tailed Multi-label Diseases in Chest X-Rays}, MICCAI 2025, LNCS. \doi{10.1007/978-3-032-04981-0\_12}
+  \item S.~Wind, \dots, S.~Tayebi Arasteh, \emph{Multi-step retrieval and reasoning improves radiology question answering with large language models}, npj Digit.\ Med.\ 8:790, 2025. \doi{10.1038/s41746-025-02250-5}
+  \item \textbf{A.~Maier} et~al., \emph{Agentic Autoresearch for CT Reconstruction}, manuscript, 2026. {\ttfamily\color{FAUBlue} github.com/akmaier/Agent4CT}
 \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{References (3/3)}{Further work}
-\vspace*{-0.4em}
+\begin{frame}[t]{References (3/4)}{Bernhard Kainz and colleagues}
+\vspace*{-0.6em}
 \scriptsize
 \linespread{0.88}\selectfont
-\begin{itemize}\itemsep=0.1em
-  \item M.~Knolle, M.~J.~Menten, F.~Jungmann, F.~Meissen, B.~Glocker, D.~Rueckert, G.~Kaissis, \emph{Disparate privacy risks from medical AI}, Nature 2026, doi:10.1038/s41586-026-10688-0.
-  \item K.~Vrettos et~al., \emph{Automated screening of privacy risks in medical AI}, arXiv:2610.30229 (preprint).
-  \item S.~U.~H.~Dar et~al., \emph{Unconditional latent diffusion models memorize patient imaging data}, Nat.\ Biomed.\ Eng.\ 2025.
-  \item A.~Ziller et~al., \emph{Reconciling privacy and accuracy in AI for medical imaging}, Nat.\ Mach.\ Intell.\ 2024 \,\textbullet\, M.~Bak et~al., \emph{Federated learning is not a cure-all for data ethics}, Nat.\ Mach.\ Intell.\ 2024.
-  \item B.~Glocker et~al., \emph{Risk of Bias in Chest Radiography Deep Learning Foundation Models}, Radiol.\ AI 2023.
-  \item Y.~Yang et~al., \emph{Demographic bias of expert-level vision-language foundation models in medical imaging}, Sci.\ Adv.\ 2025.
-  \item A.~M.~Bean et~al., \emph{Reliability of LLMs as medical assistants for the general public}, Nat.\ Med.\ 2026.
-  \item D.~A.~Alber et~al., \emph{Medical large language models are vulnerable to data-poisoning attacks}, Nat.\ Med.\ 2025.
-  \item P.~Hager et~al., \emph{Evaluation and mitigation of the limitations of large language models in clinical decision-making}, Nat.\ Med.\ 2024.
-  \item Bavarian AI Foundation Model Initiative: \url{https://www.ai-bay.eu}
+\begin{itemize}\itemsep=0.05em
+  \item M.~Dombrowski, B.~Kainz, \emph{A Data-Interventional Framework for Auditing Privacy and Fairness in Generative Medical Imaging}, MELBA 2026. \doi{10.59275/j.melba.2026-92a6}
+  \item M.~Dombrowski et~al., \emph{TraceDiffusion: Traceable Image Generation for Auditable Private Data Sharing}, preprint, 2026. \arxiv{2611.35844}
+  \item M.~Dombrowski, \dots, B.~Kainz, \emph{Image Generation Diversity Issues and How to Tame Them}, CVPR 2025. \doi{10.1109/cvpr52734.2025.00288}
+  \item C.~I.~Bercea, \dots, B.~Kainz, \dots, \emph{NOVA: A Benchmark for Rare Anomaly Localization and Clinical Reasoning in Brain MRI}, NeurIPS 2025. \doi{10.52202/085713-3488}
+  \item C.~Diana-Albelda, \dots, B.~Kainz, \emph{Convergent Performance, Divergent Mechanisms in LoRA-Adapted Vision Foundation Models for Brain MRI}, preprint, 2026. \arxiv{2610.28255}
+  \item B.~Schaper, \dots, B.~Kainz, \dots, \emph{Measuring and Aligning Abstraction in Vision-Language Models with Medical Taxonomies}, IEEE ISBI 2026. \doi{10.1109/ISBI61048.2026.11515430}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{References (4/4)}{Further work}
+\vspace*{-0.6em}
+\scriptsize
+\linespread{0.88}\selectfont
+\begin{itemize}\itemsep=0.05em
+  \item M.~A.~Knolle, M.~J.~Menten, F.~Jungmann, F.~Meissen, B.~Glocker, D.~Rueckert, G.~Kaissis, \emph{Disparate privacy risks from medical AI}, Nature 656, 2026. \doi{10.1038/s41586-026-10688-0}
+  \item K.~Vrettos et~al., \emph{Automated screening of privacy risks in medical AI}, preprint, 2026. \arxiv{2610.30229}
+  \item S.~U.~H.~Dar et~al., \emph{Unconditional latent diffusion models memorize patient imaging data}, Nat.\ Biomed.\ Eng., 2025. \doi{10.1038/s41551-025-01468-8}
+  \item A.~Ziller et~al., \emph{Reconciling privacy and accuracy in AI for medical imaging}, Nat.\ Mach.\ Intell.\ 6:764, 2024. \doi{10.1038/s42256-024-00858-y}
+  \item M.~Bak et~al., \emph{Federated learning is not a cure-all for data ethics}, Nat.\ Mach.\ Intell.\ 6:370, 2024. \doi{10.1038/s42256-024-00813-x}
+  \item B.~Glocker et~al., \emph{Risk of Bias in Chest Radiography Deep Learning Foundation Models}, Radiol.\ Artif.\ Intell.\ 5:e230060, 2023. \doi{10.1148/ryai.230060}
+  \item Y.~Yang et~al., \emph{Demographic bias of expert-level vision-language foundation models in medical imaging}, Sci.\ Adv.\ 11:eadq0305, 2025. \doi{10.1126/sciadv.adq0305}
+  \item A.~M.~Bean et~al., \emph{Reliability of LLMs as medical assistants for the general public: a randomized preregistered study}, Nat.\ Med.\ 32:609, 2026. \doi{10.1038/s41591-025-04074-y}
+  \item D.~A.~Alber et~al., \emph{Medical large language models are vulnerable to data-poisoning attacks}, Nat.\ Med.\ 31:618, 2025. \doi{10.1038/s41591-024-03445-1}
+  \item P.~Hager et~al., \emph{Evaluation and mitigation of the limitations of large language models in clinical decision-making}, Nat.\ Med.\ 30:2613, 2024. \doi{10.1038/s41591-024-03097-1}
+  \item Bavarian AI Foundation Model Initiative: {\ttfamily\color{FAUBlue} www.ai-bay.eu}
 \end{itemize}
 \end{frame}
 

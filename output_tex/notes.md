@@ -7,10 +7,16 @@ The title says what this talk is about. We usually report one number for a medic
 Most of the work I show today was done by people in my group, in particular Kai Packhäuser and Soroosh Tayebi Arasteh, and in collaboration with Bernhard Kainz. I will name them on the slides.
 
 ## Trust Needs Measurement
-[1:00] Why does this matter more for foundation models? One model is pretrained once and then reused for diagnosis, segmentation, report generation and retrieval.
-Everything the representation picks up during pretraining travels into every one of these applications: the identity signal of the patient, shortcuts, subgroup gaps, memorised individuals.
-And what do we report? One aggregate number.
-Key sentence of the talk: an average is not a safety property. Keep it in mind; we will come back to it from four directions.
+[0:20] Why does this matter more for foundation models? One model is pretrained once and then reused for diagnosis, segmentation, report generation and retrieval.
+
+## Trust Needs Measurement
+[0:20] Everything the representation picks up during pretraining travels into every one of these applications: the identity signal of the patient, shortcuts, subgroup gaps, memorised individuals. The dark dots: the same hidden properties sit in every downstream task.
+
+## Trust Needs Measurement
+[0:15] And what do we report? For each task, one aggregate number.
+
+## Trust Needs Measurement
+[0:15] Key sentence of the talk: an average is not a safety property. Keep it in mind; we will come back to it from four directions.
 
 ## Outline
 [0:20] Five steps: first, medical data are biometric. Second, the average hides the individual patient. Third, trust can be engineered, and the price can be measured. Fourth, generative and multimodal models need task-level evaluation. Fifth, open models create the obligation and the possibility to audit.
@@ -64,8 +70,10 @@ Real use: Bean et al. in Nature Medicine this year: LLMs alone identify the cond
 [0:05] So what can we do? We do not have to give up on scale.
 
 ## Four levers -- each with a measured price
-[1:00] There are four main levers: anonymisation of the data, synthetic data, differential privacy for the trained model, and federated learning that keeps the data at the site.
-Each protects something different, and each has a price that can be measured: small utility losses, a gap of synthetic training data, an epsilon budget, open governance questions. The following slides give the numbers. The main point: measure privacy, utility and fairness together instead of assuming that they contradict each other.
+[1:15] There are four main levers: anonymisation of the data, synthetic data, differential privacy for the trained model, and federated learning that keeps the data at the site.
+Each protects something different, and each has a measured price: small, disorder-specific utility losses; a 3.5 percent AUC gap and reduced diversity for synthetic data; for differential privacy it depends on the budget epsilon.
+Epsilon, briefly: adding or removing one patient may change the probability of any model output by at most a factor e to the epsilon. Smaller is more private. At epsilon around 10 accuracy is usually kept, but the formal guarantee is weak; at epsilon around 1 the guarantee is strong and accuracy clearly drops.
+And each lever has a blind spot: residual identity the attack does not see, memorised or missing rare cases in synthetic data, and for DP and federated learning nobody looks at the data any more, so data errors and site differences go unobserved.
 
 ## Anonymise the image itself -- or replace it
 [1:30] Two answers from Kai Packhäuser to his own re-identification result.
@@ -79,9 +87,10 @@ Speaker anonymisation on more than 2,700 speakers: the equal error rate of the a
 Differential privacy on 2,839 participants, 200 hours of speech: at most 3.85 percent accuracy loss at high privacy. Non-private models leak identifiable speech through gradient inversion. And the fairness analysis shows little gender bias but age-related gaps. That is what joint measurement looks like.
 
 ## Differential privacy and federated learning: read the numbers
-[1:30] Our scoping review in npj Digital Medicine, 74 studies: DP keeps clinically acceptable performance at epsilon around 10, often loses substantially at epsilon around 1, especially on small or heterogeneous data. Only a minority of studies check fairness, and several find that DP widens subgroup gaps. Ziller and colleagues in Munich showed that even large budgets already stop reconstruction attacks at negligible cost. And for foundation models the starting point matters: on almost 600,000 radiographs, chest X-ray pretraining ranks first in 24 of 25 settings, leads by 15.3 percent AUROC at the strictest budget, and is best in the worst-performing subgroup.
-Federated learning: Parkinson's detection from German, Spanish and Czech speech at three institutions; the federated model beats every local model and is close to pooled training, without sharing data.
-But, as Bak and colleagues argue, federation does not by itself settle consent, governance and benefit sharing.
+[1:30] The privacy budget once more: one patient changes any output probability by at most a factor e to the epsilon; epsilon 1 is strong, epsilon 10 is weak but common in practice.
+Our scoping review in npj Digital Medicine, 74 studies: DP keeps clinically acceptable accuracy at epsilon around 10 and often loses substantially at epsilon around 1, especially on small or heterogeneous data. Only a minority of studies check fairness, and several find that DP widens subgroup gaps. Ziller and colleagues in Munich showed that even large budgets already stop reconstruction attacks. And the starting point matters: on almost 600,000 radiographs, chest X-ray pretraining leads by 15.3 percent AUROC at the strictest budget and is best in the worst-performing subgroup.
+Federated learning: Parkinson's detection from German, Spanish and Czech speech at three institutions; the federated model beats every local model and is close to pooled training. But federation does not settle consent and governance, as Bak and colleagues argue.
+A blind spot both share: the developer no longer sees the data. Label errors, artefacts or a site with different acquisition go unobserved, and the noise in DP can hide them further. Data-quality checks have to move to where the data are.
 
 ## Generative and multimodal models: evaluate the task
 [0:05] Fourth step: generative and multimodal models.
@@ -99,7 +108,7 @@ And equal scores do not mean equal models: four foundation models adapted with L
 ## General capability is not task performance
 [1:30] Three examples from our group.
 SpeechCT-CLIP by Lukas Buess: radiology reports are dictated, but models read text. We align speech directly with 3-D CT; distillation from a text CLIP raises zero-shot F1 from 0.62 to 0.71 and closes 88 percent of the gap.
-CXR-CML: CLIP models work well on frequent findings and fail on the long tail; a class weighting aligned with the latent space gives plus 7 points zero-shot AUC across 40 classes.
+CXR-CML, Chest X-ray Contrastive Metric Learning: CLIP models work well on frequent findings and fail on the long tail; a class weighting aligned with the latent space gives plus 7 points zero-shot AUC across 40 classes.
 Retrieval and reasoning with Soroosh Tayebi Arasteh: 25 LLMs from 0.5 to 670 billion parameters; multi-step retrieval raises accuracy from 67 to 75 percent, and it reduces hallucinations. The gains are largest for mid-sized models you can actually deploy.
 
 ## Openness creates an obligation to audit
