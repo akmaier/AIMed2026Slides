@@ -31,7 +31,7 @@ Workshop: <https://rashedlab.github.io/TrustFMI>. Branch `trustfmi-accv-2026`, f
 ## Figure credits
 
 `figures/talk/kainz_saf_audit.png`: cropped from Dombrowski & Kainz, arXiv:2609.26623, Fig. 1,
-CC BY 4.0. CT panels: Agent4CT paper (own work). Group photo `figures/talk/aibay_dld_group.jpg`: DLD Health x BAIOSPHERE, 12 June 2026, photo by Andreas Maier. All other diagrams are drawn in TikZ.
+CC BY 4.0. CT panels: Agent4CT paper (own work). Blue Swan photo `figures/img_14_01.png`: Andreas Maier. All other diagrams are drawn in TikZ.
 
 ## Build
 

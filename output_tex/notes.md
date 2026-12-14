@@ -115,7 +115,7 @@ Retrieval and reasoning with Soroosh Tayebi Arasteh: 25 LLMs from 0.5 to 670 bil
 [0:05] Last step: who builds these models.
 
 ## The Bavarian AI Foundation Model Initiative
-[0:45] This is the team behind it: the researchers of the Bavarian AI foundation model initiative, at DLD Health x BAIOSPHERE in Munich in June. You may recognise a few faces. Health is one of the two focus areas, and half of the funding goes to health.
+[0:45] This is the Bavarian foundation AI model initiative: the handover of the Blue Swan platform, the compute behind it. You may recognise a few faces. Health is one of the two focus areas, and half of the funding goes to health.
 
 ## You can only audit what you can inspect
 [1:00] In Bavaria, the AI foundation model initiative builds open, multimodal foundation models; health is one of two focus areas, and FAU, TUM and LMU are jointly responsible for the medical model. 54.5 million euro in AI processors, 48 researchers at 11 universities.
